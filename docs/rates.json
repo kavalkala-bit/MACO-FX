@@ -1,0 +1,282 @@
+{
+  "providers": [
+    {
+      "name": "Tačka",
+      "city": "Нови-Сад",
+      "type": "cash",
+      "base": "RSD",
+      "url": "https://www.menjacnicatacka.co.rs/",
+      "q": {
+        "RUB": [
+          1.12,
+          1.47,
+          0
+        ],
+        "EUR": [
+          117.2,
+          118.2,
+          0
+        ],
+        "USD": [
+          107.3,
+          110.5,
+          0
+        ]
+      },
+      "id": "tacka",
+      "tier": "B",
+      "status": "reference",
+      "observed": "2026-12-11",
+      "evidence": "Снимок V1; при повторном открытии сайт выдал проверку доступа.",
+      "sourceDate": "11.12.2026",
+      "place": "RS",
+      "address": "Gajeva 5; Bulevar oslobođenja 78; Rumenačka 13",
+      "phone": "+381 21 662 2077"
+    },
+    {
+      "name": "Isidora",
+      "city": "Нови-Сад",
+      "type": "cash",
+      "base": "RSD",
+      "url": "https://menjacniceisidora.rs/",
+      "q": {
+        "RUB": [
+          1.11,
+          1.4,
+          0
+        ],
+        "EUR": [
+          117,
+          118,
+          0
+        ],
+        "USD": [
+          105.49,
+          110.35,
+          0
+        ]
+      },
+      "id": "isidora",
+      "tier": "B",
+      "status": "stale",
+      "observed": "2026-12-11",
+      "evidence": "Официальный сайт: таблица RUB 1,11 / 1,40, в поисковом фрагменте 1,13 / 1,42; дата котировки не подтверждена. Звонок обязателен.",
+      "sourceDate": "Снимок 08–11.12",
+      "place": "RS",
+      "address": "Kolo srpskih sestara 13b; Železnička 19",
+      "phone": "+381 63 501 355"
+    },
+    {
+      "name": "Euro Plus",
+      "city": "Нови-Сад",
+      "type": "cash",
+      "base": "RSD",
+      "url": "https://menjacnicanovisad.rs/",
+      "q": {
+        "RUB": [
+          1.11,
+          1.41,
+          0
+        ],
+        "EUR": [
+          117.2,
+          118,
+          0
+        ],
+        "USD": [
+          107,
+          109.5,
+          0
+        ]
+      },
+      "id": "europlus",
+      "tier": "B",
+      "status": "stale",
+      "observed": "2026-12-11",
+      "evidence": "Снимок V1; повторно таблица не прочитана.",
+      "sourceDate": "Снимок 06–11.12",
+      "place": "RS",
+      "address": "Braće Ribnikar 57",
+      "phone": "+381 61 112 1048"
+    },
+    {
+      "name": "Трансстройбанк",
+      "city": "Москва",
+      "type": "cash",
+      "base": "RUB",
+      "url": "https://transstroybank.ru/chastnym-klientam/currency-exchange/moskva/do-skhodnenskaya/",
+      "q": {
+        "RSD": [
+          0.812,
+          0.91,
+          0
+        ],
+        "EUR": [
+          90.2,
+          92.2,
+          0
+        ],
+        "USD": [
+          82.5,
+          84,
+          0
+        ]
+      },
+      "id": "transstroy",
+      "tier": "B",
+      "status": "stale",
+      "observed": "2026-12-11",
+      "evidence": "Снимок V1; наличие, лицензия и исполнимость конкретной операции требуют подтверждения.",
+      "sourceDate": "09.12.2026",
+      "place": "RU",
+      "address": "Москва, ДО Сходненская",
+      "phone": ""
+    },
+    {
+      "name": "Авангард",
+      "city": "Москва",
+      "type": "cash",
+      "base": "RUB",
+      "url": "https://zaym.me/bank/avangard/currency/city-moscow",
+      "q": {
+        "EUR": [
+          90.5,
+          92.4,
+          0
+        ],
+        "USD": [
+          83.5,
+          85.4,
+          0
+        ]
+      },
+      "id": "avangard",
+      "tier": "B",
+      "status": "reference",
+      "observed": "2026-12-11",
+      "evidence": "Снимок V1 из агрегатора; проверить конкретное отделение.",
+      "sourceDate": "11.12, агрегатор",
+      "place": "RU",
+      "address": "Москва, отделение уточнить",
+      "phone": ""
+    },
+    {
+      "name": "Poštanska štedionica",
+      "city": "Сербия",
+      "type": "bank",
+      "base": "RSD",
+      "url": "https://onlinebanking.posted.co.rs/webapp/Exchange/ExchangeRateLists/GetForDate",
+      "q": {
+        "RUB": [
+          1.1892,
+          1.4534,
+          0
+        ],
+        "EUR": [
+          117.4688,
+          118.8812,
+          0
+        ],
+        "USD": [
+          107.0236,
+          111.392,
+          0
+        ]
+      },
+      "id": "postanska",
+      "tier": "B",
+      "status": "reference",
+      "observed": "2026-12-11",
+      "evidence": "Снимок V1; наличие, лицензия и исполнимость конкретной операции требуют подтверждения.",
+      "sourceDate": "11.12.2026, онлайн-лист",
+      "place": "RS",
+      "address": "Сербия, конвертация на счете",
+      "phone": ""
+    }
+  ],
+  "market": {
+    "RSD": 1,
+    "RUB": 1.3190349939983907,
+    "EUR": 118.54510440161977,
+    "USD": 109.20778758260457
+  },
+  "schema": "maco-fx.snapshot.v1",
+  "snapshot_id": "fx-2026-12-12-r1",
+  "as_of": "2026-12-12",
+  "market_note": "Официальный кросс-курс ЦБ РФ, не котировка сделки.",
+  "watch": [
+    {
+      "id": "kwikpay",
+      "name": "KWIKPAY",
+      "type": "transfer",
+      "tier": "B",
+      "status": "quote_required",
+      "url": "https://kwikpay.ru/transfers/serbia",
+      "address": "Россия ↔ Сербия; сеть TransferNova",
+      "evidence": "Направления заявлены; итог, лимиты, комиссия, доступный пункт и способ выплаты проверяются в приложении."
+    },
+    {
+      "id": "unistream",
+      "name": "Юнистрим",
+      "type": "transfer",
+      "tier": "B",
+      "status": "quote_required",
+      "url": "https://unistream.ru/transfers/serbia",
+      "address": "Россия → Сербия",
+      "evidence": "Официальная страница направления; фактическая доступность, санкционные ограничения и пункт выплаты не проверены."
+    },
+    {
+      "id": "multitransfer",
+      "name": "MultiTransfer",
+      "type": "transfer",
+      "tier": "B",
+      "status": "quote_required",
+      "url": "https://multitransfer.ru/transfer/serbia",
+      "address": "Россия → Сербия",
+      "evidence": "Официальная страница направления; валюта, курс, способ получения и доступность требуют проверки."
+    },
+    {
+      "id": "atb",
+      "name": "АТБ → Poštanska",
+      "type": "transfer",
+      "tier": "B",
+      "status": "quote_required",
+      "url": "https://www.atb.su/",
+      "address": "Россия → Сербия, банковские счета",
+      "evidence": "Индивидуальная котировка, подтверждение обоих банков и корреспондентов, комиссии и документы."
+    },
+    {
+      "id": "bcs",
+      "name": "БКС / другие банки",
+      "type": "transfer",
+      "tier": "C",
+      "status": "research",
+      "url": "",
+      "address": "Россия ↔ Сербия",
+      "evidence": "Кандидат на проверку; рабочий маршрут не установлен."
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram — частные предложения",
+      "type": "transfer",
+      "tier": "D",
+      "status": "blocked",
+      "url": "",
+      "address": "Не проверено",
+      "evidence": "Не включаются в расчеты без подтверждения юридического лица, права на операции, адреса и проверяемой котировки. Отзывы не заменяют лицензию."
+    },
+    {
+      "id": "korona",
+      "name": "Корона",
+      "type": "transfer",
+      "tier": "D",
+      "status": "blocked",
+      "url": "",
+      "address": "Россия ↔ Сербия",
+      "evidence": "Исключено по условию пользователя; не предлагать."
+    }
+  ],
+  "offers": [],
+  "market_date": "2026-12-12",
+  "market_url": "https://www.cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&UniDbQuery.To=12.12.2026"
+}

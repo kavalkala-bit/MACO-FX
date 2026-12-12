@@ -1,0 +1,55 @@
+name: MACO FX — validate, refresh reference, publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 7 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: maco-fx-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: |
+          python tools/validate.py
+          python -m unittest discover -s tests -p 'test_*.py'
+          node --test tests/*.test.mjs
+      - name: Refresh official reference only
+        if: github.event_name != 'push'
+        run: |
+          python tools/refresh_cbr.py
+          python tools/validate.py
+          if ! git diff --quiet -- docs/rates.json; then
+            git config user.name 'maco-fx-bot'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add docs/rates.json
+            git commit -m 'FX: update official CBR reference'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+          retention-days: 1
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,7 @@
+name = "maco-fx-bot"
+main = "index.mjs"
+compatibility_date = "2026-12-01"
+# Use Workers Free only. Set secrets via dashboard or wrangler secret put.
+[vars]
+FX_APP_URL = "https://REPLACE-ME.github.io/maco-fx/"
+BOT_USERNAME = "REPLACE_ME"

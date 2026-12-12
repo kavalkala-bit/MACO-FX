@@ -1,0 +1,25 @@
+import {calculate,C,FILTERS} from '../docs/engine.mjs';
+const n=x=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(x);
+export function answer(command,d,url,now=Date.now()){
+ const [cmd,...a]=command.trim().split(/\s+/);const c=cmd.split('@')[0].toLowerCase();
+ if(c==='/fx'||c==='/start')return 'MACO FX — калькулятор, без денежных операций.\n'+url;
+ if(c==='/help')return '/fx — открыть калькулятор\n/status — дата базы\n/rate 250000 RUB RSD RU:any RS:any — любой способ получения\n/rate 250000 RUB RSD RU:cash RS:cash carry — сравнение с провозом наличных\n/rate 1000 EUR RSD RS:cash RS:cash — местный обмен\nСумма в группе видна другим участникам.';
+ if(c==='/status')return `Снимок: ${d.as_of} (${d.snapshot_id})\nОриентир ЦБ: ${d.market_date||'не указана дата'}\nКоммерческие курсы имеют отдельные даты; проверяйте наличие и комиссии.`;
+ if(c!=='/rate')return null;
+ const [raw,from,to,start,end,carry]=a,amount=Number(raw),f=from?.toUpperCase(),t=to?.toUpperCase();
+ if(!Number.isFinite(amount)||amount<=0||amount>1e9||!C.includes(f)||!C.includes(t)||!FILTERS.includes(start)||!FILTERS.includes(end)||(carry&&carry!=='carry')||a.length>6)return 'Формат: /rate 250000 RUB RSD RU:cash RS:cash carry\nRU:any, RS:any — любой способ; :cash, :bank, :card — наличные, счет, карта. carry — только если планируется законный провоз наличных.';
+ const {rows,ref}=calculate(d,{f,t,amount,start,end,travel:carry==='carry',now});
+ const link=new URL(url);link.search=new URLSearchParams({a:amount,f,t,start,end,travel:carry==='carry'?'1':'0'});
+ return `${n(amount)} ${f} → ${t}\nОриентир ЦБ: ${n(ref)} ${t} (${d.market_date||'дата неизвестна'})\n`+(rows.length?rows.slice(0,3).map((r,i)=>`${i+1}. ${r.name}: ${n(r.z)} ${t}${r.travel?' (провоз наличных)':''}\n   ${r.path.map(e=>e.description).join(' / ')}`).join('\n'):'Нет подходящих актуальных справочных маршрутов.')+'\nКурс и наличие уточнить. Неизвестные комиссии не учтены.\n'+link.href;
+}
+export default {async fetch(req,env){
+ if(req.method!=='POST'||new URL(req.url).pathname!=='/telegram')return new Response('MACO FX bot',{status:req.method==='GET'?200:405});
+ if(!env.WEBHOOK_SECRET||req.headers.get('X-Telegram-Bot-Api-Secret-Token')!==env.WEBHOOK_SECRET)return new Response('Forbidden',{status:403});
+ if(!env.TELEGRAM_BOT_TOKEN||!env.FX_APP_URL||!env.FX_ALLOWED_CHAT_IDS)return new Response('Not configured',{status:503});
+ let u;try{u=await req.json()}catch{return new Response('Bad request',{status:400})}
+ const m=u.message;if(!m?.text||!m.chat||!env.FX_ALLOWED_CHAT_IDS.split(',').map(x=>x.trim()).includes(String(m.chat.id)))return new Response('OK');
+ const entity=m.entities?.find(e=>e.type==='bot_command'&&e.offset===0);if(!entity)return new Response('OK');
+ const cmd=m.text.split(/\s+/)[0];if(cmd.includes('@')&&cmd.split('@')[1].toLowerCase()!==(env.BOT_USERNAME||'').toLowerCase())return new Response('OK');
+ if(!['/fx','/start','/help','/status','/rate'].includes(cmd.split('@')[0].toLowerCase()))return new Response('OK');
+ try{const url=new URL(env.FX_APP_URL);if(url.protocol!=='https:')throw Error('HTTPS required');let d={};if(['/rate','/status'].includes(cmd.split('@')[0].toLowerCase())){const r=await fetch(new URL('./rates.json',url),{cache:'no-store'});if(!r.ok)throw Error('rates unavailable');d=await r.json();if(d.schema!=='maco-fx.snapshot.v1')throw Error('schema')};const text=answer(m.text,d,url.href);if(text){const sent=await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:m.chat.id,text,link_preview_options:{is_disabled:true}})});if(!sent.ok)throw Error('send failed');}return new Response('OK')}catch{return new Response('Temporary error',{status:503})}
+}};
