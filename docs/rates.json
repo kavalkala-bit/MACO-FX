@@ -192,6 +192,40 @@
       "place": "RS",
       "address": "Сербия, конвертация на счете",
       "phone": ""
+    },
+    {
+      "name": "Raiffeisen banka Srbija",
+      "city": "Сербия",
+      "type": "bank",
+      "base": "RSD",
+      "url": "https://www.raiffeisenbank.rs/sr/common/kursna-lista.html",
+      "q": {"RUB": [0.8533, 1.7721, 0], "EUR": [114.6721, 120.6735, 0], "USD": [102.7096, 113.4131, 0]},
+      "id": "raiffeisen-rs",
+      "tier": "B",
+      "status": "reference",
+      "observed": "2026-12-10",
+      "evidence": "Официальный лист банка, действует с 10.12.2026. Использованы курсы по безналичным операциям; комиссии, применимость к конкретному счету и доступность RUB проверить в банке.",
+      "sourceDate": "10.12.2026",
+      "place": "RS",
+      "address": "Сербия; отделение и операция уточнить",
+      "phone": ""
+    },
+    {
+      "name": "Banca Intesa",
+      "city": "Сербия",
+      "type": "cash",
+      "base": "RSD",
+      "url": "https://www.bancaintesa.rs/en/stanovnistvo/kursna-lista.html",
+      "q": {"RUB": [1.1814, 1.4440, 0], "EUR": [116.2019, 119.1437, 0], "USD": [102.7096, 113.5212, 0]},
+      "id": "banca-intesa-rs",
+      "tier": "B",
+      "status": "stale",
+      "observed": "2026-12-08",
+      "evidence": "Официальный лист на 08.12.2026 23:00; использованы значения для наличного обмена в банке. Снимок устарел, повторно проверить комиссию и наличие до использования.",
+      "sourceDate": "08.12.2026 23:00",
+      "place": "RS",
+      "address": "Сербия; отделение и наличие уточнить",
+      "phone": ""
     }
   ],
   "market": {
@@ -201,7 +235,7 @@
     "USD": 109.20778758260457
   },
   "schema": "maco-fx.snapshot.v1",
-  "snapshot_id": "fx-2026-12-12-r1",
+  "snapshot_id": "fx-2026-12-12-r2",
   "as_of": "2026-12-12",
   "market_note": "Официальный кросс-курс ЦБ РФ, не котировка сделки.",
   "watch": [
@@ -274,6 +308,36 @@
       "url": "",
       "address": "Россия ↔ Сербия",
       "evidence": "Исключено по условию пользователя; не предлагать."
+    },
+    {
+      "id": "otp-bank-rs",
+      "name": "OTP banka Srbija",
+      "type": "bank",
+      "tier": "B",
+      "status": "quote_required",
+      "url": "https://siteprd.otpbanka.rs/kursna-lista/",
+      "address": "Сербия; таблицы для валютных операций",
+      "evidence": "Официальная таблица курса валют, включая отдельные листы для безналичных и наличных операций. Добавлять котировки только после проверки даты, валюты и комиссии."
+    },
+    {
+      "id": "nbs-exchange-register",
+      "name": "Реестр обменников NBS (поиск организаций)",
+      "type": "cash",
+      "tier": "B",
+      "status": "research",
+      "url": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
+      "address": "Сербия; справочник, не пункт обмена",
+      "evidence": "Официальный поиск обменных пунктов Национального банка Сербии. Выбрать конкретный пункт и проверить его данные/котировку; запись сама по себе не является предложением обмена."
+    },
+    {
+      "id": "nbs-payment-register",
+      "name": "Реестры платёжных организаций NBS (поиск)",
+      "type": "transfer",
+      "tier": "B",
+      "status": "research",
+      "url": "https://nbs.rs/en/finansijske-institucije/pi-ien/",
+      "address": "Сербия; справочник организаций, не перевод",
+      "evidence": "NBS публикует реестры лицензированных платёжных и электронно-денежных организаций и их уполномоченных агентов. Каждый маршрут и условия перевода проверяются отдельно."
     }
   ],
   "offers": [],

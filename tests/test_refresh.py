@@ -1,6 +1,7 @@
 import unittest, datetime as dt, json, copy
 from pathlib import Path
 from tools.refresh_cbr import parse,update
+from tools.refresh_catalog import update as refresh_catalog
 from tools.validate import check
 XML=b'<ValCurs Date="12.12.2026"><Valute><CharCode>RSD</CharCode><Nominal>100</Nominal><Value>75,8130</Value></Valute><Valute><CharCode>EUR</CharCode><Nominal>1</Nominal><Value>89,8726</Value></Valute><Valute><CharCode>USD</CharCode><Nominal>1</Nominal><Value>82,7937</Value></Valute></ValCurs>'
 class Tests(unittest.TestCase):
@@ -16,3 +17,12 @@ class Tests(unittest.TestCase):
  def test_private_offer_block(self):
   d=json.loads(Path('docs/rates.json').read_text(encoding='utf-8'));d['offers']=[{'private':'quote'}]
   with self.assertRaises(ValueError):check(d)
+ def test_catalog_marks_old_rates_without_rewriting_dates(self):
+  d=json.loads(Path('docs/rates.json').read_text(encoding='utf-8'));p=d['providers'][0];observed=p['observed'];d['as_of']='2026-12-12'
+  self.assertTrue(refresh_catalog(d,dt.date(2026,12,14)));self.assertEqual(p['status'],'stale');self.assertEqual(p['observed'],observed);self.assertEqual(d['as_of'],'2026-12-14')
+ def test_catalog_refresh_is_idempotent_and_never_unstales(self):
+  d=json.loads(Path('docs/rates.json').read_text(encoding='utf-8'));p=d['providers'][0];p['status']='stale';d['as_of']='2026-12-12'
+  self.assertFalse(refresh_catalog(d,dt.date(2026,12,12)));self.assertEqual(p['status'],'stale')
+ def test_catalog_refuses_backwards_date(self):
+  d=json.loads(Path('docs/rates.json').read_text(encoding='utf-8'));d['as_of']='2026-12-12'
+  with self.assertRaises(ValueError):refresh_catalog(d,dt.date(2026,12,11))

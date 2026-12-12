@@ -27,6 +27,7 @@ jobs:
         if: github.event_name != 'push'
         run: |
           python tools/refresh_cbr.py
+          python tools/refresh_catalog.py
           python tools/validate.py
           if ! git diff --quiet -- docs/rates.json; then
             git config user.name 'maco-fx-bot'
