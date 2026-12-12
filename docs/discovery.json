@@ -1,6 +1,6 @@
 {
   "schema": "maco-fx.discovery.v1",
-  "updated_at": "2026-12-12T20:26:08Z",
+  "updated_at": "2026-12-12T20:31:23Z",
   "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
   "status": "ok",
   "candidates": [
@@ -67,7 +67,7 @@
       "status": "registry_candidate",
       "rate_available": false,
       "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
-      "checked_at": "2026-12-12T20:26:08Z",
+      "checked_at": "2026-12-12T20:31:23Z",
       "origin": "nbs_directory",
       "evidence": "NBS public registry listing only; verify current active status and cash/currency service directly."
     },
@@ -79,7 +79,7 @@
       "status": "registry_candidate",
       "rate_available": false,
       "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
-      "checked_at": "2026-12-12T20:26:08Z",
+      "checked_at": "2026-12-12T20:31:23Z",
       "origin": "nbs_directory",
       "evidence": "NBS public registry listing only; verify current active status and cash/currency service directly."
     }
