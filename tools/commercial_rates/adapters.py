@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import html as html_lib
 import json
 import re
 import urllib.request
@@ -239,9 +240,10 @@ def parse(html, source_id, fetched_at):
     # Some public sites publish rate cards instead of HTML <table> elements. Tačka
     # keeps date and currency cards in one bounded rate panel; never scan the whole page.
     if source_id == 'tacka' and not any(r.get('currency') and r.get('buy') and r.get('sell') for r in records):
-        panel = re.search(r'Kurs\s*ažuriran(.*?)(?:Kursevi\s+su\s+informativnog|$)', html, re.I | re.S)
+        rate_html = html_lib.unescape(html)
+        panel = re.search(r'Kurs\s*ažuriran(.*?)(?:Kursevi\s+su\s+informativnog|$)', rate_html, re.I | re.S)
         if panel:
-            text = re.sub(r'<[^>]+>', ' ', panel.group(0))
+            text = html_lib.unescape(re.sub(r'<[^>]+>', ' ', panel.group(0)))
             stamp = date_in(text)
             for m in re.finditer(r'\b(EUR|USD|RUB|CHF|GBP|AUD|CAD|BAM|HUF)\b.{0,160}?kupovni\s+kurs\s*([\d., ]+).{0,120}?prodajni\s+kurs\s*([\d., ]+)', text, re.I | re.S):
                 buy, sell = number(m[2]), number(m[3])

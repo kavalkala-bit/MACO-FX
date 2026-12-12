@@ -27,6 +27,14 @@ class CommercialAdapterTests(unittest.TestCase):
         self.assertEqual((rub['buy'],rub['sell']),(1.12,1.47))
         self.assertTrue(rub['eligible_for_engine'])
 
+    def test_tacka_captured_public_html_parses_entity_encoded_date_and_rates(self):
+        html = Path('tests/fixtures/commercial/tacka-live.html').read_text(encoding='utf8')
+        result = parse(html, 'tacka', '2026-12-12T20:37:00Z')
+        rub = next(x for x in result['records'] if x['currency']=='RUB')
+        self.assertEqual(rub['rate_date'], '2026-12-12')
+        self.assertEqual((rub['buy'],rub['sell']),(1.12,1.47))
+        self.assertTrue(rub['eligible_for_engine'])
+
     def test_isidora_headers_nominal_and_adjacent_date_are_mapped_correctly(self):
         result = parse(self.fixture('isidora'), 'isidora', '2026-12-12T10:00:00Z')
         rub = next(x for x in result['records'] if x['currency'] == 'RUB')
