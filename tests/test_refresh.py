@@ -25,7 +25,7 @@ class Tests(unittest.TestCase):
   with self.assertRaises(ValueError):check_geography(bad,d)
  def test_catalog_marks_old_rates_without_rewriting_dates(self):
   d=json.loads(Path('docs/rates.json').read_text(encoding='utf-8'));p=d['providers'][0];observed=p['observed'];d['as_of']='2026-12-12'
-  self.assertTrue(refresh_catalog(d,dt.date(2026,12,14)));self.assertEqual(p['status'],'stale');self.assertEqual(p['observed'],observed);self.assertEqual(d['as_of'],'2026-12-14')
+  self.assertTrue(refresh_catalog(d,dt.date(2026,12,15)));self.assertEqual(p['status'],'stale');self.assertEqual(p['observed'],observed);self.assertEqual(d['as_of'],'2026-12-15')
  def test_catalog_refresh_is_idempotent_and_never_unstales(self):
   d=json.loads(Path('docs/rates.json').read_text(encoding='utf-8'));p=d['providers'][0];p['status']='stale';d['as_of']='2026-12-12'
   self.assertFalse(refresh_catalog(d,dt.date(2026,12,12)));self.assertEqual(p['status'],'stale')

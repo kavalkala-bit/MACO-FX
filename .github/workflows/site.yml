@@ -28,12 +28,17 @@ jobs:
         run: |
           python tools/refresh_cbr.py
           python tools/refresh_catalog.py
+          python tools/commercial_rates/adapters.py
+          python tools/commercial_rates/publish_quotes.py
+          python tools/refresh_nbs_directory.py
           python tools/validate.py
-          if ! git diff --quiet -- docs/rates.json; then
+          python -m unittest discover -s tests -p 'test_*.py'
+          node --test tests/*.test.mjs
+          if ! git diff --quiet -- docs/rates.json docs/commercial_quotes.json docs/commercial_update_log.json docs/discovery.json; then
             git config user.name 'maco-fx-bot'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add docs/rates.json
-            git commit -m 'FX: update official CBR reference'
+            git add docs/rates.json docs/commercial_quotes.json docs/commercial_update_log.json docs/discovery.json
+            git commit -m 'FX: refresh published rate intelligence'
             git push origin HEAD:main
           fi
       - uses: actions/upload-pages-artifact@v3

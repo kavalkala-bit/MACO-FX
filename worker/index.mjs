@@ -3,14 +3,14 @@ const n=x=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(x);
 export function answer(command,d,url,now=Date.now()){
  const [cmd,...a]=command.trim().split(/\s+/);const c=cmd.split('@')[0].toLowerCase();
  if(c==='/fx'||c==='/start')return 'MACO FX — калькулятор, без денежных операций.\n'+url;
- if(c==='/help')return '/fx — открыть калькулятор\n/status — дата базы\n/rate 250000 RUB RSD RU:tver:cash RS:novi-sad:cash — город и форма средств\n/rate 250000 RUB RSD RU:cash RS:cash carry — поездка и провоз наличных (явное разрешение)\nСумма в группе видна другим участникам.';
+ if(c==='/help')return '/fx — открыть калькулятор\n/status — дата базы\n/rate 250000 RUB RSD RU:tver:cash RS:novi-sad:cash — город и форма средств\n/rate 250000 RUB RSD RU:cash RS:cash intercity border carry — разрешения указываются отдельно\nСумма в группе видна другим участникам.';
  if(c==='/status')return `Снимок: ${d.as_of} (${d.snapshot_id})\nОриентир ЦБ: ${d.market_date||'не указана дата'}\nКоммерческие курсы имеют отдельные даты; проверяйте наличие и комиссии.`;
  if(c!=='/rate')return null;
- const [raw,from,to,start,end,carry]=a,amount=Number(raw),f=from?.toUpperCase(),t=to?.toUpperCase();
+ const [raw,from,to,start,end,...flags]=a,amount=Number(raw),f=from?.toUpperCase(),t=to?.toUpperCase();const legacy=flags.length===1&&flags[0]==='carry';const allowedFlags=new Set(['local','intercity','border','carry']);
  const cityIds=d.geography?.cities?.map(x=>x.city_id)||[];
- if(!Number.isFinite(amount)||amount<=0||amount>1e9||!C.includes(f)||!C.includes(t)||!validFilter(start,d.geography||cityIds)||!validFilter(end,d.geography||cityIds)||(carry&&carry!=='carry')||a.length>6)return 'Формат: /rate 250000 RUB RSD RU:tver:cash RS:novi-sad:cash\nСтарые RU:cash / RS:cash фильтры поддерживаются. Добавьте carry только при явном разрешении поездки и личного провоза наличных.';
- const sp=String(start).split(':'),ep=String(end).split(':'),opts={f,t,amount,start,end,travel:carry==='carry',allowTravel:carry==='carry',carryCash:carry==='carry',now,geography:d.geography};if(sp.length>=3)opts.startCity=sp[1];if(ep.length>=3)opts.endCity=ep[1];const {rows,ref}=calculate(d,opts);
- const link=new URL(url);link.search=new URLSearchParams({a:amount,f,t,start,end,travel:carry==='carry'?'1':'0',carry:carry==='carry'?'1':'0'});
+ if(!Number.isFinite(amount)||amount<=0||amount>1e9||!C.includes(f)||!C.includes(t)||!validFilter(start,d.geography||cityIds)||!validFilter(end,d.geography||cityIds)||flags.some(x=>!allowedFlags.has(x))||a.length>9)return 'Формат: /rate 250000 RUB RSD RU:tver:cash RS:novi-sad:cash [local] [intercity] [border] [carry]\nКаждый вид перемещения и личный провоз наличных разрешайте отдельно. Старый суффикс carry сохранен для совместимости.';
+ const sp=String(start).split(':'),ep=String(end).split(':'),opts={f,t,amount,start,end,travel:legacy||flags.includes('intercity'),allowLocalMovement:flags.includes('local'),allowIntercityTravel:legacy||flags.includes('intercity'),allowBorderCrossing:legacy||flags.includes('border'),carryCash:legacy||flags.includes('carry'),now,geography:d.geography};if(sp.length>=3)opts.startCity=sp[1];if(ep.length>=3)opts.endCity=ep[1];const {rows,ref}=calculate(d,opts);
+ const link=new URL(url);link.search=new URLSearchParams({a:amount,f,t,start,end,travel:opts.allowIntercityTravel||opts.allowBorderCrossing?'1':'0',carry:opts.carryCash?'1':'0'});
  return `${n(amount)} ${f} → ${t}\nОриентир ЦБ: ${n(ref)} ${t} (${d.market_date||'дата неизвестна'})\n`+(rows.length?rows.slice(0,3).map((r,i)=>`${i+1}. ${r.name}: ${n(r.z)} ${t}${r.travel?' (поездка/перемещение явно разрешены)':''}\n   ${r.path.map(e=>e.description).join(' / ')}`).join('\n'):'Нет подходящих актуальных справочных маршрутов.')+'\nКурс и наличие уточнить. Неизвестные комиссии не учтены.\n'+link.href;
 }
 export default {async fetch(req,env){

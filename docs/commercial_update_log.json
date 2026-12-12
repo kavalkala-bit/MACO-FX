@@ -1,0 +1,48 @@
+{
+  "schema": "maco-fx.commercial-log.v1",
+  "updated_at": "2026-12-12T17:43:00Z",
+  "sources": [
+    {
+      "source_id": "tacka",
+      "status": "ok",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-12-12",
+      "warning": null
+    },
+    {
+      "source_id": "europlus",
+      "status": "research_only",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": null,
+      "warning": "Source showed relative update time only; exact rate date not visible. Research only."
+    },
+    {
+      "source_id": "isidora",
+      "status": "research_only",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": null,
+      "warning": "Table and search cache disagreed; exact rate date not disclosed. Verify by phone."
+    },
+    {
+      "source_id": "markovic",
+      "status": "stale",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-09-11",
+      "warning": "Course date 11.09.2026 13:38; no current quote."
+    },
+    {
+      "source_id": "kursdanas",
+      "status": "research_only",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-12-12",
+      "warning": "Aggregator lists branches and dates; use for discovery only, not calculation."
+    },
+    {
+      "source_id": "avangard",
+      "status": "stale",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-08-06",
+      "warning": "No Tver-specific quote selector/value verified; do not reuse Moscow rates in Tver."
+    }
+  ]
+}

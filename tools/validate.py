@@ -41,8 +41,35 @@ def check_geography(g,d):
         need(date(loc['checked_at'])<=date(d['as_of']),'future location check')
         need(all(isinstance(loc.get(k),list) for k in ('funds_in','funds_out','currencies_in','currencies_out')),'location methods/currencies')
     return True
+def check_commercial(q,log=None,discovery=None,rates=None):
+    def need(x,msg):
+        if not x:raise ValueError(msg)
+    def link(x):return urlparse(x).scheme=='https' and bool(urlparse(x).netloc)
+    need(q.get('schema')=='maco-fx.commercial-quotes.v1' and isinstance(q.get('sources'),dict) and isinstance(q.get('history'),list),'commercial schema')
+    for sid,s in q['sources'].items():
+        need(re.fullmatch('[a-z0-9_-]+',sid) and link(s.get('source_url','')),'commercial source URL/id')
+        need(s.get('source_id')==sid and s.get('extraction_method') and s.get('status') in ('ok','research_only','parse_error','error','stale'),'commercial metadata')
+        need(s.get('country_id') in ('RU','RS') and (s.get('city_id') is None or isinstance(s.get('city_id'),str)),'commercial location')
+        for r in s.get('records',[]):
+            need(r.get('currency') in C and type(r.get('denomination')) in (int,float) and r['denomination']>0,'commercial denomination')
+            need(r.get('operation_type') and r.get('direction') and type(r.get('eligible_for_engine')) is bool,'commercial record semantics')
+            need(link(r.get('source_url','')) and r.get('source_url')==s['source_url'] and r.get('fetched_at')==s.get('fetched_at') and bool(r.get('extraction_method')),'quote lineage')
+            if r['eligible_for_engine']:
+                need(s['status']=='ok' and bool(r.get('rate_date')) and type(r.get('buy')) in (int,float) and type(r.get('sell')) in (int,float) and 0<r['buy']<=r['sell'],'eligible quote date/values')
+                day=dt.date.fromisoformat(r['rate_date'][:10]);need(rates is None or day<=dt.date.fromisoformat(rates['as_of']),'future quote')
+                bounds={'RUB':(.1,10),'EUR':(50,300),'USD':(50,300),'RSD':(.01,100)}[r['currency']];need(bounds[0]<=r['buy']<=r['sell']<=bounds[1],'quote anomaly')
+    if log is not None:
+        need(log.get('schema')=='maco-fx.commercial-log.v1' and isinstance(log.get('sources'),list),'commercial log schema')
+        need(all(x.get('status') in ('ok','research_only','error','parse_error','stale') for x in log['sources']),'commercial log status')
+    if discovery is not None:
+        need(discovery.get('schema')=='maco-fx.discovery.v1' and isinstance(discovery.get('candidates'),list),'discovery schema')
+        for item in discovery['candidates']:
+            need(item.get('status')=='registry_candidate' and item.get('rate_available') is False and link(item.get('source','')),'discovery cannot become a quote')
+    return True
 if __name__=='__main__':
     snapshot=json.loads(Path(sys.argv[1] if len(sys.argv)>1 else 'docs/rates.json').read_text(encoding='utf8'));check(snapshot)
     geo_path=Path('docs/geography.json')
     if geo_path.exists():check_geography(json.loads(geo_path.read_text(encoding='utf8')),snapshot)
-    print('PASS: snapshot and geography validation')
+    commercial=Path('docs/commercial_quotes.json');log=Path('docs/commercial_update_log.json');discovery=Path('docs/discovery.json')
+    if commercial.exists():check_commercial(json.loads(commercial.read_text(encoding='utf8')),json.loads(log.read_text(encoding='utf8')) if log.exists() else None,json.loads(discovery.read_text(encoding='utf8')) if discovery.exists() else None,snapshot)
+    print('PASS: snapshot, geography, commercial feed and discovery validation')

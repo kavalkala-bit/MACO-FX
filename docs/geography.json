@@ -36,9 +36,9 @@
       "name": "Tačka",
       "address": "Novi Sad, Gajeva 5",
       "contacts": {
-        "phone": "+381 21 662 2077"
+        "phone": "+381 (021) 66-22-077 / 088"
       },
-      "hours": null,
+      "hours": "Пн–Пт 08:30–16:00; Сб 08:30–14:00",
       "funds_in": [
         "cash"
       ],
@@ -58,7 +58,7 @@
       "identification": "Уточнить в обменнике",
       "status": "reference",
       "source": "https://www.menjacnicatacka.co.rs/",
-      "checked_at": "2026-12-11"
+      "checked_at": "2026-12-12"
     },
     {
       "location_id": "tacka-bulevar-oslobodjenja-78",
@@ -68,9 +68,9 @@
       "name": "Tačka",
       "address": "Novi Sad, Bulevar oslobođenja 78",
       "contacts": {
-        "phone": "+381 21 662 2077"
+        "phone": "+381 (021) 27-07-435; +381 064 14-46-217"
       },
-      "hours": null,
+      "hours": "Пн–Пт 09:00–17:00; Сб 09:00–14:00",
       "funds_in": [
         "cash"
       ],
@@ -90,7 +90,7 @@
       "identification": "Уточнить в обменнике",
       "status": "reference",
       "source": "https://www.menjacnicatacka.co.rs/",
-      "checked_at": "2026-12-11"
+      "checked_at": "2026-12-12"
     },
     {
       "location_id": "tacka-rumenacka-13",
@@ -100,9 +100,9 @@
       "name": "Tačka",
       "address": "Novi Sad, Rumenačka 13",
       "contacts": {
-        "phone": "+381 21 662 2077"
+        "phone": "+381 (021) 30-09-557; +381 066 52-70-818"
       },
-      "hours": null,
+      "hours": "Пн–Пт 09:00–17:00; Сб 09:00–14:00",
       "funds_in": [
         "cash"
       ],
@@ -122,7 +122,7 @@
       "identification": "Уточнить в обменнике",
       "status": "reference",
       "source": "https://www.menjacnicatacka.co.rs/",
-      "checked_at": "2026-12-11"
+      "checked_at": "2026-12-12"
     },
     {
       "location_id": "isidora-kolo-sestara-13b",
@@ -154,7 +154,7 @@
       "identification": "Уточнить в обменнике",
       "status": "stale",
       "source": "https://menjacniceisidora.rs/",
-      "checked_at": "2026-12-11"
+      "checked_at": "2026-12-12"
     },
     {
       "location_id": "isidora-zeleznicka-19",
@@ -186,7 +186,7 @@
       "identification": "Уточнить в обменнике",
       "status": "stale",
       "source": "https://menjacniceisidora.rs/",
-      "checked_at": "2026-12-11"
+      "checked_at": "2026-12-12"
     },
     {
       "location_id": "europlus-brace-ribnikar-57",
@@ -218,7 +218,7 @@
       "identification": "Уточнить",
       "status": "stale",
       "source": "https://menjacnicanovisad.rs/",
-      "checked_at": "2026-12-11"
+      "checked_at": "2026-12-12"
     },
     {
       "location_id": "transstroy-skhodnenskaya",
@@ -348,7 +348,7 @@
       "name": "ЮНИСТРИМ — дополнительный офис в ТЦ Олимп",
       "address": "170100, Тверь, Тверской проспект, 2, помещение 9108",
       "contacts": null,
-      "hours": null,
+      "hours": "Не опубликовано в источнике реестра; уточнить до визита",
       "funds_in": [
         "cash",
         "bank_card"
@@ -510,6 +510,38 @@
       "source": "https://www.tbank.ru/bank/help/interfaces/atm/about/terms-of-use/",
       "checked_at": "2026-12-12",
       "note": "Источник подтверждает функции и тарифы, но не конкретный адрес и наличие рабочего cash-in терминала в Твери. Нельзя отображать как гарантированно доступную точку без проверки интерактивной карты."
+    },
+    {
+      "location_id": "markovic-futoska-10",
+      "provider_id": "markovic",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "name": "BIRO Marković",
+      "address": "Novi Sad, Futoška 10",
+      "contacts": {
+        "phone": "+381 64 42 01 065"
+      },
+      "hours": "Ежедневно 07:00–21:00",
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "EUR",
+        "RSD"
+      ],
+      "currencies_out": [
+        "EUR",
+        "RSD"
+      ],
+      "fees": "На сайте указана комиссия 0%; проверить в офисе.",
+      "limits": "Уточнить.",
+      "identification": "Уточнить.",
+      "status": "stale",
+      "source": "https://menjacnicamarkovic.rs/sr/kursna-lista/",
+      "checked_at": "2026-12-12"
     }
   ]
 }

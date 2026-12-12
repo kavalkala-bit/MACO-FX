@@ -1,0 +1,8 @@
+{
+  "schema": "maco-fx.discovery.v1",
+  "updated_at": null,
+  "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
+  "status": "seeded_from_review",
+  "candidates": [],
+  "warning": "Discovery refresh runs in GitHub Actions. Entries require verification; NBS listing confirms registry branch status, not available currency/rate."
+}

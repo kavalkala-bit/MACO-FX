@@ -1,0 +1,308 @@
+{
+  "schema": "maco-fx.commercial-quotes.v1",
+  "updated_at": "2026-12-12T17:43:00Z",
+  "sources": {
+    "tacka": {
+      "source_id": "tacka",
+      "source_url": "https://www.menjacnicatacka.co.rs/",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-12-12",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "base_currency": "RSD",
+      "extraction_method": "manual_public_html_review.v1",
+      "records": [
+        {
+          "currency": "RUB",
+          "buy": 1.12,
+          "sell": 1.47,
+          "denomination": 1,
+          "operation_type": "cash_exchange",
+          "direction": "provider_buys/provider_sells",
+          "rate_date": "2026-12-12",
+          "eligible_for_engine": true,
+          "warning": null,
+          "source_url": "https://www.menjacnicatacka.co.rs/",
+          "fetched_at": "2026-12-12T17:43:00Z",
+          "city_id": "novi-sad",
+          "extraction_method": "manual_public_html_review.v1"
+        },
+        {
+          "currency": "EUR",
+          "buy": 117.2,
+          "sell": 118.2,
+          "denomination": 1,
+          "operation_type": "cash_exchange",
+          "direction": "provider_buys/provider_sells",
+          "rate_date": "2026-12-12",
+          "eligible_for_engine": true,
+          "warning": null,
+          "source_url": "https://www.menjacnicatacka.co.rs/",
+          "fetched_at": "2026-12-12T17:43:00Z",
+          "city_id": "novi-sad",
+          "extraction_method": "manual_public_html_review.v1"
+        },
+        {
+          "currency": "USD",
+          "buy": 107.3,
+          "sell": 110.5,
+          "denomination": 1,
+          "operation_type": "cash_exchange",
+          "direction": "provider_buys/provider_sells",
+          "rate_date": "2026-12-12",
+          "eligible_for_engine": true,
+          "warning": null,
+          "source_url": "https://www.menjacnicatacka.co.rs/",
+          "fetched_at": "2026-12-12T17:43:00Z",
+          "city_id": "novi-sad",
+          "extraction_method": "manual_public_html_review.v1"
+        }
+      ],
+      "status": "ok",
+      "warning": null
+    },
+    "europlus": {
+      "source_id": "europlus",
+      "source_url": "https://menjacnicanovisad.rs/",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": null,
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "base_currency": "RSD",
+      "extraction_method": "manual_public_html_review.v1",
+      "records": [
+        {
+          "currency": "RUB",
+          "buy": 1.1,
+          "sell": 1.4,
+          "denomination": 1,
+          "operation_type": "cash_exchange",
+          "direction": "provider_buys/provider_sells",
+          "rate_date": null,
+          "eligible_for_engine": false,
+          "warning": "Source showed relative update time only; exact rate date not visible. Research only.",
+          "source_url": "https://menjacnicanovisad.rs/",
+          "fetched_at": "2026-12-12T17:43:00Z",
+          "city_id": "novi-sad",
+          "extraction_method": "manual_public_html_review.v1"
+        },
+        {
+          "currency": "EUR",
+          "buy": 118,
+          "sell": 118.9,
+          "denomination": 1,
+          "operation_type": "cash_exchange",
+          "direction": "provider_buys/provider_sells",
+          "rate_date": null,
+          "eligible_for_engine": false,
+          "warning": "Source showed relative update time only; exact rate date not visible. Research only.",
+          "source_url": "https://menjacnicanovisad.rs/",
+          "fetched_at": "2026-12-12T17:43:00Z",
+          "city_id": "novi-sad",
+          "extraction_method": "manual_public_html_review.v1"
+        },
+        {
+          "currency": "USD",
+          "buy": 103.4,
+          "sell": 106,
+          "denomination": 1,
+          "operation_type": "cash_exchange",
+          "direction": "provider_buys/provider_sells",
+          "rate_date": null,
+          "eligible_for_engine": false,
+          "warning": "Source showed relative update time only; exact rate date not visible. Research only.",
+          "source_url": "https://menjacnicanovisad.rs/",
+          "fetched_at": "2026-12-12T17:43:00Z",
+          "city_id": "novi-sad",
+          "extraction_method": "manual_public_html_review.v1"
+        }
+      ],
+      "status": "research_only",
+      "warning": "Source showed relative update time only; exact rate date not visible. Research only."
+    },
+    "isidora": {
+      "source_id": "isidora",
+      "source_url": "https://menjacniceisidora.rs/",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": null,
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "base_currency": "RSD",
+      "extraction_method": "manual_public_html_review.v1",
+      "records": [
+        {
+          "currency": "RUB",
+          "buy": 1.11,
+          "sell": 1.4,
+          "denomination": 1,
+          "operation_type": "cash_exchange",
+          "direction": "provider_buys/provider_sells",
+          "rate_date": null,
+          "eligible_for_engine": false,
+          "warning": "Source showed relative update time only; exact rate date not visible. Research only.",
+          "source_url": "https://menjacniceisidora.rs/",
+          "fetched_at": "2026-12-12T17:43:00Z",
+          "city_id": "novi-sad",
+          "extraction_method": "manual_public_html_review.v1"
+        },
+        {
+          "currency": "EUR",
+          "buy": 117,
+          "sell": 118,
+          "denomination": 1,
+          "operation_type": "cash_exchange",
+          "direction": "provider_buys/provider_sells",
+          "rate_date": null,
+          "eligible_for_engine": false,
+          "warning": "Source showed relative update time only; exact rate date not visible. Research only.",
+          "source_url": "https://menjacniceisidora.rs/",
+          "fetched_at": "2026-12-12T17:43:00Z",
+          "city_id": "novi-sad",
+          "extraction_method": "manual_public_html_review.v1"
+        },
+        {
+          "currency": "USD",
+          "buy": 105.49,
+          "sell": 110.35,
+          "denomination": 1,
+          "operation_type": "cash_exchange",
+          "direction": "provider_buys/provider_sells",
+          "rate_date": null,
+          "eligible_for_engine": false,
+          "warning": "Source showed relative update time only; exact rate date not visible. Research only.",
+          "source_url": "https://menjacniceisidora.rs/",
+          "fetched_at": "2026-12-12T17:43:00Z",
+          "city_id": "novi-sad",
+          "extraction_method": "manual_public_html_review.v1"
+        }
+      ],
+      "status": "research_only",
+      "warning": "Table and search cache disagreed; exact rate date not disclosed. Verify by phone."
+    },
+    "markovic": {
+      "source_id": "markovic",
+      "source_url": "https://menjacnicamarkovic.rs/sr/kursna-lista/",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-09-11",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "base_currency": "RSD",
+      "extraction_method": "manual_public_html_review.v1",
+      "records": [
+        {
+          "currency": "EUR",
+          "buy": 117,
+          "sell": 117.8,
+          "denomination": 1,
+          "operation_type": "cash_exchange",
+          "direction": "provider_buys/provider_sells",
+          "rate_date": "2026-09-11",
+          "eligible_for_engine": false,
+          "warning": "Old quote; not eligible for ranking",
+          "source_url": "https://menjacnicamarkovic.rs/sr/kursna-lista/",
+          "fetched_at": "2026-12-12T17:43:00Z",
+          "city_id": "novi-sad",
+          "extraction_method": "manual_public_html_review.v1"
+        }
+      ],
+      "status": "stale",
+      "warning": "Course date 11.09.2026 13:38; no current quote."
+    },
+    "kursdanas": {
+      "source_id": "kursdanas",
+      "source_url": "https://kursdanas.rs/menjacnice/novi-sad",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-12-12",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "base_currency": "RSD",
+      "extraction_method": "manual_aggregator_page_review.v1",
+      "records": [
+        {
+          "currency": "EUR",
+          "quote_currency": "RSD",
+          "value": 117.4,
+          "denomination": 100,
+          "operation_type": "aggregator_listing",
+          "direction": "displayed price for EUR 100; exact buy/sell direction unverified",
+          "rate_date": "2026-12-12",
+          "eligible_for_engine": false,
+          "warning": "Third-party aggregator, not a transactional quote",
+          "source_url": "https://kursdanas.rs/menjacnice/novi-sad",
+          "fetched_at": "2026-12-12T17:43:00Z",
+          "city_id": "novi-sad",
+          "extraction_method": "manual_aggregator_page_review.v1"
+        }
+      ],
+      "status": "research_only",
+      "warning": "Aggregator lists branches and dates; use for discovery only, not calculation."
+    },
+    "avangard": {
+      "source_id": "avangard",
+      "source_url": "https://www.avangard.ru/rus/private/currency/",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-08-06",
+      "country_id": "RU",
+      "city_id": "*",
+      "base_currency": "RUB",
+      "extraction_method": "manual_public_html_review.v1",
+      "records": [],
+      "status": "stale",
+      "warning": "No Tver-specific quote selector/value verified; do not reuse Moscow rates in Tver.",
+      "city_scope_checked": {
+        "moscow": "Official currency page observation 2026-08-06; stale, not current",
+        "tver": "No Tver-specific rate verified; no Moscow rate inheritance"
+      }
+    }
+  },
+  "history": [
+    {
+      "source_id": "tacka",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-12-12",
+      "status": "ok",
+      "record_count": 3,
+      "warning": null
+    },
+    {
+      "source_id": "europlus",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": null,
+      "status": "research_only",
+      "record_count": 3,
+      "warning": "Source showed relative update time only; exact rate date not visible. Research only."
+    },
+    {
+      "source_id": "isidora",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": null,
+      "status": "research_only",
+      "record_count": 3,
+      "warning": "Table and search cache disagreed; exact rate date not disclosed. Verify by phone."
+    },
+    {
+      "source_id": "markovic",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-09-11",
+      "status": "stale",
+      "record_count": 1,
+      "warning": "Course date 11.09.2026 13:38; no current quote."
+    },
+    {
+      "source_id": "kursdanas",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-12-12",
+      "status": "research_only",
+      "record_count": 1,
+      "warning": "Aggregator lists branches and dates; use for discovery only, not calculation."
+    },
+    {
+      "source_id": "avangard",
+      "fetched_at": "2026-12-12T17:43:00Z",
+      "rate_date": "2026-08-06",
+      "status": "stale",
+      "record_count": 0,
+      "warning": "No Tver-specific quote selector/value verified; do not reuse Moscow rates in Tver."
+    }
+  ]
+}
