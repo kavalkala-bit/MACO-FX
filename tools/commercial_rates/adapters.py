@@ -301,7 +301,18 @@ def refresh(today=None, fetcher=fetch, root=ROOT):
         try:
             parsed = parse(fetcher(url), sid, now)
             active = []
-            prev_by_pair = {r.get('pair_id'): r for r in previous.get('records', [])}
+            # Existing FX-09 snapshots predate explicit pair_id. Derive that key
+            # from their saved currency/base fields so a refresh can migrate them
+            # without dropping a last-good pair.
+            previous_records = []
+            for old_record in previous.get('records', []):
+                if not old_record.get('currency'):
+                    continue
+                normalized = dict(old_record)
+                normalized.setdefault('quote_currency', base)
+                normalized.setdefault('pair_id', f"{normalized['currency']}/{normalized['quote_currency']}")
+                previous_records.append(normalized)
+            prev_by_pair = {r['pair_id']: r for r in previous_records}
             pair_events = []
             for record in parsed['records']:
                 rec = dict(record)
@@ -344,7 +355,7 @@ def refresh(today=None, fetcher=fetch, root=ROOT):
             if previous.get('records'):
                 new_pairs = {r.get('pair_id') for r in parsed['records']}
                 # A temporary parser omission must not erase an older currency pair.
-                active.extend(r for r in previous['records'] if r.get('pair_id') not in new_pairs)
+                active.extend(r for r in previous_records if r['pair_id'] not in new_pairs)
             parsed['records'] = active
             parsed['pairs'] = {r['pair_id']: {'rate_date': r.get('rate_date'), 'fetched_at': r.get('fetched_at', now), 'status': r.get('status', 'research_only'), 'eligible_for_engine': r.get('eligible_for_engine', False), 'denomination': r.get('denomination')} for r in active}
             parsed['status'] = 'ok' if any(r.get('eligible_for_engine') for r in active) else 'research_only'
