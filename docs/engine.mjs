@@ -3,7 +3,7 @@ export const C=['RUB','RSD','EUR','USD'];
 export const ST=['RU:cash','RU:bank','RU:card','RS:cash','RS:bank','RS:card'];
 export const FILTERS=['any',...ST,'RU:any','RS:any','any:cash','any:bank','any:card'];
 const endpointParts=value=>{const p=String(value||'any').split(':');if(p.length===2)return {country_id:p[0],form:p[1]};if(p.length===3)return {country_id:p[0],city_id:p[1],form:p[2]};if(p.length===4)return {country_id:p[0],city_id:p[1],location_id:p[2],form:p[3]};return {country_id:'any',form:'any'};};
-export const validFilter=(value,cities=[])=>{if(value==='any'||FILTERS.includes(value))return true;const p=endpointParts(value);return ['RU','RS'].includes(p.country_id)&&['cash','bank','card','mobile_balance','any'].includes(p.form)&&(!p.city_id||['*','any'].includes(p.city_id)||cities.includes(p.city_id))&&(!p.location_id||['*','any'].includes(p.location_id)||/^[a-z0-9_-]+$/.test(p.location_id));};
+export const validFilter=(value,geography=[])=>{if(value==='any'||FILTERS.includes(value))return true;const p=endpointParts(value),geo=Array.isArray(geography)?null:geography,cities=geo?.cities?.map(c=>c.city_id)||geography;const cityOk=!p.city_id||['*','any'].includes(p.city_id)||cities.includes(p.city_id);const loc=geo?.locations?.find(x=>x.location_id===p.location_id);const locationOk=!p.location_id||['*','any'].includes(p.location_id)||(/^[a-z0-9_-]+$/.test(p.location_id)&&(!geo||!!loc&&loc.country_id===p.country_id&&loc.city_id===p.city_id));return ['RU','RS'].includes(p.country_id)&&['cash','bank','card','mobile_balance','any'].includes(p.form)&&cityOk&&locationOk;};
 export const matches=(filter,state)=>{const f=endpointParts(filter),s=endpointParts(state);return (f.country_id==='any'||f.country_id===s.country_id)&&(f.form==='any'||f.form===s.form)&&(!f.city_id||f.city_id==='any'||f.city_id===s.city_id||s.city_id==='*')&&(!f.location_id||f.location_id==='any'||f.location_id===s.location_id||s.location_id==='*');};
 export const pos=x=>typeof x==='number'&&Number.isFinite(x)&&x>0;
 export const nonneg=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
@@ -23,7 +23,7 @@ export function netAfterFees(amount,{fixed=0,percent=0,min=0,max=Infinity}={}){i
 export function calculate(d,o={}){
  const {f='RUB',t='RSD',amount=100000,start='any',end='any',trust='B',cash=true,bank=true,transfer=true,cross=true,travel=false,allowTravel=travel,carryCash=travel,travelCost=0,includeStale=false,offers=[],now=Date.now(),startCity,endCity,startLocation,endLocation,geography=null}=o;const geo=Object.hasOwn(o,'startCity')||Object.hasOwn(o,'endCity');
  const rows=[],edges=[]; const ref=amount*d.market[f]/d.market[t];
- if(!C.includes(f)||!C.includes(t)||!pos(amount)||!validFilter(start,geography?.cities?.map(c=>c.city_id)||[])||!validFilter(end,geography?.cities?.map(c=>c.city_id)||[])) return {rows,ref};
+ if(!C.includes(f)||!C.includes(t)||!pos(amount)||!validFilter(start,geography||[])||!validFilter(end,geography||[])) return {rows,ref};
  for(const p of d.providers){if(!allowed(p,trust)||p.status==='unavailable'||!(p.type==='cash'?cash:p.type==='cash_in'?transfer:bank))continue;
  const age=(now-Date.parse(p.observed))/86400000; const stale=p.status==='stale'||!Number.isFinite(age)||age>2;
  if(stale&&!includeStale)continue;
@@ -34,7 +34,7 @@ export function calculate(d,o={}){
  if(pos(buy)&&c!==p.base)edges.push({...b,f:c,t:p.base,fn:x=>x*(1-fee/100)*buy});
  if(pos(sell)&&c!==p.base)edges.push({...b,f:p.base,t:c,fn:x=>x*(1-fee/100)/sell});}
  }}
- for(const offer of offers){const p=[...d.providers,...d.watch].find(p=>p.id===offer.id);const output=pos(offer.output)?offer.output:netAfterFees(offer.input,{fixed:offer.fixed_fee||0,percent:offer.fee_percent||0,min:offer.min_input||0,max:offer.max_input??Infinity});if(!p||!allowed(p,trust)||['blocked','unavailable','research'].includes(p.status)||!(p.type==='transfer'||p.type==='cash_in'?transfer:p.type==='cash'?cash:bank)||!pos(offer.input)||!pos(output)||!validFilter(offer.start,geography?.cities?.map(c=>c.city_id)||[])||!validFilter(offer.end,geography?.cities?.map(c=>c.city_id)||[])||!C.includes(offer.f)||!C.includes(offer.t)||!Number.isFinite(Date.parse(offer.expiry))||Date.parse(offer.expiry)<now)continue;
+ for(const offer of offers){const p=[...d.providers,...d.watch].find(p=>p.id===offer.id);const output=pos(offer.output)?offer.output:netAfterFees(offer.input,{fixed:offer.fixed_fee||0,percent:offer.fee_percent||0,min:offer.min_input||0,max:offer.max_input??Infinity});if(!p||!allowed(p,trust)||['blocked','unavailable','research'].includes(p.status)||!(p.type==='transfer'||p.type==='cash_in'?transfer:p.type==='cash'?cash:bank)||!pos(offer.input)||!pos(output)||!validFilter(offer.start,geography||[])||!validFilter(offer.end,geography||[])||!C.includes(offer.f)||!C.includes(offer.t)||!Number.isFinite(Date.parse(offer.expiry))||Date.parse(offer.expiry)<now)continue;
  if(offer.f===offer.t&&offer.start===offer.end)continue;
  if(p.type==='cash_in'&&(offer.f!==offer.t||stateForm(offer.start)!=='cash'||!['bank','card'].includes(stateForm(offer.end))))continue;
  if(p.type!=='transfer'&&p.type!=='cash_in'&&(offer.start!==p.place+':'+p.type||offer.end!==offer.start||offer.f===offer.t))continue;
