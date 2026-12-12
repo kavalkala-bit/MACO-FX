@@ -1,26 +1,111 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kavalkala-bit.github.io/MACO-FX/docs/api/v1/catalog-proposal.schema.json",
+  "$id": "https://kavalkala-bit.github.io/MACO-FX/api/v1/catalog-proposal.schema.json",
   "title": "MACO FX catalog proposal",
   "type": "object",
-  "required": ["schema", "name", "category", "source_url", "evidence"],
+  "required": [
+    "schema",
+    "name",
+    "category",
+    "source_url",
+    "evidence"
+  ],
   "properties": {
-    "schema": {"const": "maco-fx.catalog-proposal.v1"},
-    "name": {"type": "string", "minLength": 2, "maxLength": 120},
-    "category": {"enum": ["cash", "bank", "transfer", "cash_in"]},
-    "country_id": {"enum": ["RU", "RS"]},
-    "city_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
-    "address": {"type": "string", "maxLength": 300},
-    "source_url": {"type": "string", "format": "uri", "pattern": "^https://"},
-    "evidence": {"type": "string", "minLength": 10, "maxLength": 1500},
-    "funds_in": {"type": "array", "items": {"enum": ["cash", "bank_account", "bank_card", "mobile_balance"]}},
-    "funds_out": {"type": "array", "items": {"enum": ["cash", "bank_account", "bank_card", "mobile_balance"]}},
-    "currencies_in": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{3}$"}},
-    "currencies_out": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{3}$"}},
-    "fees": {"type": "string", "maxLength": 500},
-    "limits": {"type": "string", "maxLength": 500},
-    "identification": {"type": "string", "maxLength": 500},
-    "quote": {"type": ["object", "null"], "description": "Optional exact quote with source, fetch time, rate date, denomination, operation type, fee and expiry. A proposal never becomes a ranked route before review."}
+    "schema": {
+      "const": "maco-fx.catalog-proposal.v1"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "category": {
+      "enum": [
+        "cash",
+        "bank",
+        "transfer",
+        "cash_in"
+      ]
+    },
+    "country_id": {
+      "enum": [
+        "RU",
+        "RS"
+      ]
+    },
+    "city_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "address": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 1500
+    },
+    "funds_in": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "cash",
+          "bank_account",
+          "bank_card",
+          "mobile_balance"
+        ]
+      }
+    },
+    "funds_out": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "cash",
+          "bank_account",
+          "bank_card",
+          "mobile_balance"
+        ]
+      }
+    },
+    "currencies_in": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      }
+    },
+    "currencies_out": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      }
+    },
+    "fees": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "limits": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "identification": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "quote": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Optional exact quote with source, fetch time, rate date, denomination, operation type, fee and expiry. A proposal never becomes a ranked route before review."
+    }
   },
   "additionalProperties": false
 }

@@ -27,7 +27,18 @@ test('unlisted chats are ignored',async()=>{
 test('read-only MACO API proxies only the published static snapshot',async()=>{
  const old=globalThis.fetch;let requested;
  globalThis.fetch=async(url)=>{requested=String(url);return new Response('{"schema":"maco-fx.snapshot.v1"}',{headers:{'content-type':'application/json'}})};
- try{const response=await bot.fetch(new Request('https://worker.example/api/v1/snapshot'),{FX_APP_URL:env.FX_APP_URL});assert.equal(response.status,200);assert.match(requested,/\/MACO-FX\/docs\/rates\.json$/);assert.equal(response.headers.get('Access-Control-Allow-Origin'),'*');assert.equal((await response.json()).schema,'maco-fx.snapshot.v1')}finally{globalThis.fetch=old}
+ try{const response=await bot.fetch(new Request('https://worker.example/api/v1/snapshot'),{FX_APP_URL:env.FX_APP_URL});assert.equal(response.status,200);assert.match(requested,/\/MACO-FX\/rates\.json$/);assert.equal(response.headers.get('Access-Control-Allow-Origin'),'*');assert.equal((await response.json()).schema,'maco-fx.snapshot.v1')}finally{globalThis.fetch=old}
+});
+test('every GET data endpoint resolves beneath the GitHub Pages project root',async()=>{
+ const old=globalThis.fetch;const requested=[];
+ globalThis.fetch=async(url)=>{requested.push(String(url));return new Response('{"schema":"maco-fx.test.v1"}',{headers:{'content-type':'application/json'}})};
+ const routes=['openapi','snapshot','geography','commercial-quotes','commercial-log','discovery','observations/schema','catalog-proposals/schema'];
+ try{
+  for(const route of routes){const response=await bot.fetch(new Request('https://worker.example/api/v1/'+route),{FX_APP_URL:env.FX_APP_URL});assert.equal(response.status,200,route);assert.equal(response.headers.get('Content-Type'),'application/json; charset=utf-8')}
+  assert.deepEqual(requested.map(x=>new URL(x).pathname),[
+   '/MACO-FX/api/v1/openapi.json','/MACO-FX/rates.json','/MACO-FX/geography.json','/MACO-FX/commercial_quotes.json','/MACO-FX/commercial_update_log.json','/MACO-FX/discovery.json','/MACO-FX/api/v1/observations.schema.json','/MACO-FX/api/v1/catalog-proposal.schema.json'
+  ]);
+ }finally{globalThis.fetch=old}
 });
 test('observation submission stays inactive and is not accepted by the Worker',async()=>{
  const response=await bot.fetch(new Request('https://worker.example/api/v1/observations',{method:'POST'}),env);assert.equal(response.status,405)

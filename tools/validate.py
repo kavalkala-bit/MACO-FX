@@ -51,12 +51,18 @@ def check_commercial(q,log=None,discovery=None,rates=None):
     need(q.get('schema')=='maco-fx.commercial-quotes.v1' and isinstance(q.get('sources'),dict) and isinstance(q.get('history'),list),'commercial schema')
     for sid,s in q['sources'].items():
         need(re.fullmatch('[a-z0-9_-]+',sid) and link(s.get('source_url','')),'commercial source URL/id')
+        need(s.get('source_kind') in ('direct_provider','aggregator','research'),'commercial source kind')
         need(s.get('source_id')==sid and s.get('extraction_method') and s.get('status') in ('ok','research_only','parse_error','error','stale'),'commercial metadata')
         need(s.get('country_id') in ('RU','RS') and (s.get('city_id') is None or isinstance(s.get('city_id'),str)),'commercial location')
         for r in s.get('records',[]):
+            need(r.get('evidence_class') in ('A','B','C'),'quote evidence class')
             quote_currency=r.get('quote_currency') or s.get('base_currency')
             need(r.get('currency') in CC and quote_currency in CC and type(r.get('denomination')) in (int,float) and r['denomination']>0,'commercial denomination/pair')
             need(r.get('operation_type') and r.get('direction') and type(r.get('eligible_for_engine')) is bool,'commercial record semantics')
+            if r['evidence_class']=='A':
+                need(r.get('evidence_kind')=='exact_transaction_quote' and r.get('confirmed_by') and r.get('conditions_confirmed') is True and r.get('input',0)>0 and r.get('output',0)>0 and r.get('expires_at'),'A requires exact confirmed quote and expiry')
+            if r['evidence_class']=='B':
+                need(s.get('source_kind')=='direct_provider' and type(r.get('buy')) in (int,float) and type(r.get('sell')) in (int,float),'B requires direct public buy/sell quote')
             need(link(r.get('source_url','')) and r.get('source_url')==s['source_url'] and bool(r.get('fetched_at')) and bool(r.get('extraction_method')),'quote lineage')
             if r['eligible_for_engine']:
                 need(s['status']=='ok' and r.get('currency') in C and quote_currency in C and bool(r.get('rate_date')) and type(r.get('buy')) in (int,float) and type(r.get('sell')) in (int,float) and 0<r['buy']<=r['sell'],'eligible quote date/values')

@@ -143,7 +143,7 @@ class CommercialAdapterTests(unittest.TestCase):
     def test_transfer_candidates_are_evidenced_but_never_priced_or_ranked(self):
         discovery = json.loads(Path('docs/discovery.json').read_text(encoding='utf8'))
         candidates = {x['id']: x for x in discovery['candidates']}
-        for key in ('mts-russia-serbia-cash', 'kwikpay-russia-serbia-cash'):
+        for key in ('mts-russia-serbia-cash', 'kwikpay-russia-serbia-cash', 'unistream-russia-serbia', 'tbank-card-serbia', 'sber-card-serbia'):
             self.assertEqual(candidates[key]['status'], 'verified_service_quote_required')
             self.assertFalse(candidates[key]['rate_available'])
             self.assertTrue(candidates[key]['source'].startswith('https://'))

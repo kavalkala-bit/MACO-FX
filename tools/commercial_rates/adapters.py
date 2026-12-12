@@ -24,6 +24,7 @@ SOURCE_RULES = {
     'isidora': {'required_headers': ('oznaka', 'apoen', 'kupovni', 'prodajni'), 'date_context_chars': 180},
     'markovic': {'required_headers': ('oznaka', 'kupovni', 'prodajni'), 'date_context_chars': 180},
 }
+SOURCE_KINDS = {sid: ('aggregator' if sid == 'kursdanas' else 'direct_provider') for sid in SOURCES}
 CURRENCY = {
     'EUR': 'EUR', 'ЕВРО': 'EUR', 'USD': 'USD', 'RUB': 'RUB', 'RSD': 'RSD',
     'CHF': 'CHF', 'GBP': 'GBP', 'AUD': 'AUD', 'CAD': 'CAD', 'BAM': 'BAM',
@@ -201,6 +202,7 @@ def table_records(table, source_id, fetched_at):
             'status': 'dated' if rate_date else 'undated',
             'eligible_for_engine': bool(rate_date and source_id in ('tacka', 'isidora', 'markovic') and currency in ('RUB', 'EUR', 'USD') and SOURCES[source_id][3] in ('RUB', 'RSD', 'EUR', 'USD')),
             'warning': None if rate_date and currency in ('RUB', 'EUR', 'USD') else ('Currency is outside the calculator currency set' if rate_date else 'No date attached to this rate table; observation is research only'),
+            'evidence_class': 'B',
         })
     return records
 
@@ -250,7 +252,7 @@ def parse(html, source_id, fetched_at):
                 if buy and sell and buy <= sell:
                     cur = m[1].upper()
                     eligible = bool(stamp and cur in ('RUB', 'EUR', 'USD'))
-                    records.append({'pair_id': f'{cur}/RSD', 'currency': cur, 'quote_currency': 'RSD', 'buy': buy, 'sell': sell, 'denomination': 1, 'operation_type': 'cash_exchange', 'direction': 'provider_buys/provider_sells', 'rate_date': stamp, 'fetched_at': fetched_at, 'source_url': SOURCES[source_id][0], 'city_id': 'novi-sad', 'extraction_method': 'dated-rate-panel.v2', 'status': 'dated' if stamp else 'undated', 'eligible_for_engine': eligible, 'warning': None if eligible else ('Currency is outside the calculator currency set' if stamp else 'No date attached to the rate panel')})
+                    records.append({'pair_id': f'{cur}/RSD', 'currency': cur, 'quote_currency': 'RSD', 'buy': buy, 'sell': sell, 'denomination': 1, 'operation_type': 'cash_exchange', 'direction': 'provider_buys/provider_sells', 'rate_date': stamp, 'fetched_at': fetched_at, 'source_url': SOURCES[source_id][0], 'city_id': 'novi-sad', 'extraction_method': 'dated-rate-panel.v2', 'status': 'dated' if stamp else 'undated', 'eligible_for_engine': eligible, 'evidence_class': 'B', 'warning': None if eligible else ('Currency is outside the calculator currency set' if stamp else 'No date attached to the rate panel')})
     if source_id == 'kursdanas':
         flat = ' '.join(c['text'] for t in parser.tables for row in t['rows'] for c in row)
         for m in re.finditer(r'(?:(\d{1,3}(?:[.,]\d{3})*|\d+)\s*)?\b(EUR|USD|RUB)\b\s+(\d+[.,]\d+)\s*RSD', flat, re.I):
@@ -258,14 +260,14 @@ def parse(html, source_id, fetched_at):
             gross = number(m[3])
             value = gross / amount if gross and amount else None
             if value:
-                records.append({'pair_id': f'{m[2].upper()}/RSD', 'currency': m[2].upper(), 'quote_currency': 'RSD', 'value': value, 'denomination': 1, 'operation_type': 'aggregated_reference', 'direction': 'RSD per unit', 'rate_date': None, 'fetched_at': fetched_at, 'source_url': SOURCES[source_id][0], 'city_id': 'novi-sad', 'extraction_method': 'aggregator-row.v2', 'status': 'research_only', 'eligible_for_engine': False, 'warning': 'One-sided third-party aggregator; not a direct executable quote'})
+                records.append({'pair_id': f'{m[2].upper()}/RSD', 'currency': m[2].upper(), 'quote_currency': 'RSD', 'value': value, 'denomination': 1, 'operation_type': 'aggregated_reference', 'direction': 'RSD per unit', 'rate_date': None, 'fetched_at': fetched_at, 'source_url': SOURCES[source_id][0], 'city_id': 'novi-sad', 'extraction_method': 'aggregator-row.v2', 'status': 'research_only', 'evidence_class': 'C', 'eligible_for_engine': False, 'warning': 'One-sided third-party aggregator; not a direct executable quote'})
     dated = [r['rate_date'] for r in records if r.get('rate_date')]
     pairs = {}
     for rec in records:
         pairs[rec['pair_id']] = {'rate_date': rec.get('rate_date'), 'fetched_at': fetched_at, 'status': rec['status'], 'eligible_for_engine': rec['eligible_for_engine'], 'denomination': rec['denomination']}
     source_date = max(dated) if dated else None
     return {
-        'source_id': source_id, 'source_url': SOURCES[source_id][0], 'fetched_at': fetched_at,
+        'source_id': source_id, 'source_url': SOURCES[source_id][0], 'source_kind': SOURCE_KINDS[source_id], 'fetched_at': fetched_at,
         'rate_date': source_date, 'country_id': SOURCES[source_id][1], 'city_id': SOURCES[source_id][2],
         'base_currency': SOURCES[source_id][3], 'extraction_method': 'html-table-header-map.v2',
         'records': records, 'pairs': pairs,

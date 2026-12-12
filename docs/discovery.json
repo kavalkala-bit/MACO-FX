@@ -1,6 +1,6 @@
 {
   "schema": "maco-fx.discovery.v1",
-  "updated_at": "2026-12-12T20:41:34Z",
+  "updated_at": "2026-12-12T23:33:47Z",
   "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
   "status": "ok",
   "candidates": [
@@ -58,6 +58,93 @@
       "limits": "App limit 3,500 EUR equivalent per transfer; 10,000 USD equivalent per day and per month, according to the public page.",
       "identification": "Recipient details required; current sender verification requirements should be checked in the app.",
       "evidence": "Official KWIKPAY page states Serbia cash payout in EUR through 500+ TransferNova partner offices, card funding from Russian banks, fee and limits. No exact unauthenticated RUB→EUR final quote is exposed."
+    },
+    {
+      "id": "unistream-russia-serbia",
+      "name": "ЮНИСТРИМ — Россия → Сербия",
+      "city": "remote",
+      "address": "Дистанционно; адрес кассы отправления зависит от выбранного пункта",
+      "status": "verified_service_quote_required",
+      "rate_available": false,
+      "source": "https://unistream.ru/transfers/serbia",
+      "checked_at": "2026-12-13",
+      "origin": "official_manual_review",
+      "funds_in": [
+        "bank_card",
+        "cash"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "EUR"
+      ],
+      "fees": "Точный тариф и курс показываются в форме отправки; не подтверждены для заданной суммы.",
+      "limits": "Проверить в форме до подтверждения.",
+      "identification": "Проверить текущие требования отправителя и получателя до операции.",
+      "evidence": "Официальная страница ЮНИСТРИМ указывает направление Россия → Сербия, отправку онлайн или через офис и выдачу в EUR в партнёрских пунктах. Точная доступность пункта/суммы/курс не проверены."
+    },
+    {
+      "id": "tbank-card-serbia",
+      "name": "Т-Банк — перевод на карту в Сербию",
+      "city": "remote",
+      "address": "Дистанционный перевод; нужна карта получателя, поддерживаемая формой банка",
+      "status": "verified_service_quote_required",
+      "rate_available": false,
+      "source": "https://www.tbank.ru/bank/help/cross-border/directions/s/rs/",
+      "checked_at": "2026-12-13",
+      "origin": "official_manual_review",
+      "funds_in": [
+        "bank_account",
+        "bank_card"
+      ],
+      "funds_out": [
+        "bank_card"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "RUB",
+        "EUR",
+        "USD"
+      ],
+      "fees": "Для ряда переводов указано до 20 000 RUB/месяц без комиссии; фактическая комиссия и курс проверяются в приложении для конкретного способа.",
+      "limits": "Страница указывает лимит до 1 000 000 RUB за перевод и 5 000 000 RUB в месяц для описанного карточного направления; подтвердить в приложении.",
+      "identification": "Требования банка и данные получателя проверяются до подтверждения.",
+      "evidence": "Официальная справка Т-Банка перечисляет Сербию для перевода по номеру карты и сообщает лимиты/срок. Доступность конкретного банка-эмитента, валюты зачисления и итоговый курс индивидуальны; без точного предложения маршрут не ранжируется."
+    },
+    {
+      "id": "sber-card-serbia",
+      "name": "Сбер — международный перевод на карту",
+      "city": "remote",
+      "address": "Дистанционно; доступность зависит от карты и банка-получателя",
+      "status": "verified_service_quote_required",
+      "rate_available": false,
+      "source": "https://www.sberbank.ru/ru/person/remittance_foreign/na_kartu_za_rubeg",
+      "checked_at": "2026-12-13",
+      "origin": "official_manual_review",
+      "funds_in": [
+        "bank_card"
+      ],
+      "funds_out": [
+        "bank_card"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "RUB",
+        "USD",
+        "EUR"
+      ],
+      "fees": "Официальная страница указывает для ряда зарубежных направлений 0–1%, минимум 30 RUB, максимум 3 000 RUB; проверить применимость к Serbia в приложении.",
+      "limits": "Доступность и лимиты зависят от направления и подтверждаются в приложении.",
+      "identification": "Проверить требования банка и получателя перед переводом.",
+      "evidence": "На официальной странице Сербия включена в перечень доступных направлений. Условия тарифной группы и возможность зачисления на конкретную карту зависят от формы; точного публичного расчёта нет."
     }
   ],
   "warning": "Registry presence does not confirm currency availability or a current quote."

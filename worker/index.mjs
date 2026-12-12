@@ -1,12 +1,13 @@
 import {calculate,C,validFilter} from '../docs/engine.mjs';
 const PUBLIC_DATA={
- '/api/v1/snapshot':'docs/rates.json',
- '/api/v1/geography':'docs/geography.json',
- '/api/v1/commercial-quotes':'docs/commercial_quotes.json',
- '/api/v1/commercial-log':'docs/commercial_update_log.json',
- '/api/v1/discovery':'docs/discovery.json',
- '/api/v1/observations/schema':'docs/api/v1/observations.schema.json',
- '/api/v1/catalog-proposals/schema':'docs/api/v1/catalog-proposal.schema.json',
+ '/api/v1/openapi':'api/v1/openapi.json',
+ '/api/v1/snapshot':'rates.json',
+ '/api/v1/geography':'geography.json',
+ '/api/v1/commercial-quotes':'commercial_quotes.json',
+ '/api/v1/commercial-log':'commercial_update_log.json',
+ '/api/v1/discovery':'discovery.json',
+ '/api/v1/observations/schema':'api/v1/observations.schema.json',
+ '/api/v1/catalog-proposals/schema':'api/v1/catalog-proposal.schema.json',
 };
 const n=x=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(x);
 export function answer(command,d,url,now=Date.now()){

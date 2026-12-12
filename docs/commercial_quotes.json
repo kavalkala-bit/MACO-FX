@@ -25,7 +25,8 @@
           "source_url": "https://www.menjacnicatacka.co.rs/",
           "fetched_at": "2026-12-12T17:43:00Z",
           "city_id": "novi-sad",
-          "extraction_method": "manual_public_html_review.v1"
+          "extraction_method": "manual_public_html_review.v1",
+          "evidence_class": "B"
         },
         {
           "currency": "EUR",
@@ -40,7 +41,8 @@
           "source_url": "https://www.menjacnicatacka.co.rs/",
           "fetched_at": "2026-12-12T17:43:00Z",
           "city_id": "novi-sad",
-          "extraction_method": "manual_public_html_review.v1"
+          "extraction_method": "manual_public_html_review.v1",
+          "evidence_class": "B"
         },
         {
           "currency": "USD",
@@ -55,11 +57,13 @@
           "source_url": "https://www.menjacnicatacka.co.rs/",
           "fetched_at": "2026-12-12T17:43:00Z",
           "city_id": "novi-sad",
-          "extraction_method": "manual_public_html_review.v1"
+          "extraction_method": "manual_public_html_review.v1",
+          "evidence_class": "B"
         }
       ],
       "status": "ok",
-      "warning": null
+      "warning": null,
+      "source_kind": "direct_provider"
     },
     "europlus": {
       "source_id": "europlus",
@@ -84,7 +88,8 @@
           "source_url": "https://menjacnicanovisad.rs/",
           "fetched_at": "2026-12-12T17:43:00Z",
           "city_id": "novi-sad",
-          "extraction_method": "manual_public_html_review.v1"
+          "extraction_method": "manual_public_html_review.v1",
+          "evidence_class": "B"
         },
         {
           "currency": "EUR",
@@ -99,7 +104,8 @@
           "source_url": "https://menjacnicanovisad.rs/",
           "fetched_at": "2026-12-12T17:43:00Z",
           "city_id": "novi-sad",
-          "extraction_method": "manual_public_html_review.v1"
+          "extraction_method": "manual_public_html_review.v1",
+          "evidence_class": "B"
         },
         {
           "currency": "USD",
@@ -114,11 +120,13 @@
           "source_url": "https://menjacnicanovisad.rs/",
           "fetched_at": "2026-12-12T17:43:00Z",
           "city_id": "novi-sad",
-          "extraction_method": "manual_public_html_review.v1"
+          "extraction_method": "manual_public_html_review.v1",
+          "evidence_class": "B"
         }
       ],
       "status": "research_only",
-      "warning": "Source showed relative update time only; exact rate date not visible. Research only."
+      "warning": "Source showed relative update time only; exact rate date not visible. Research only.",
+      "source_kind": "direct_provider"
     },
     "isidora": {
       "source_id": "isidora",
@@ -145,7 +153,8 @@
           "city_id": "novi-sad",
           "extraction_method": "manual_public_html_review.v1",
           "quote_currency": "RSD",
-          "pair_id": "EUR/RSD"
+          "pair_id": "EUR/RSD",
+          "evidence_class": "B"
         },
         {
           "currency": "USD",
@@ -162,7 +171,8 @@
           "city_id": "novi-sad",
           "extraction_method": "manual_public_html_review.v1",
           "quote_currency": "RSD",
-          "pair_id": "USD/RSD"
+          "pair_id": "USD/RSD",
+          "evidence_class": "B"
         },
         {
           "pair_id": "CHF/RSD",
@@ -181,7 +191,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         },
         {
           "pair_id": "GBP/RSD",
@@ -200,7 +211,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         },
         {
           "pair_id": "AUD/RSD",
@@ -219,7 +231,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         },
         {
           "currency": "RUB",
@@ -236,7 +249,8 @@
           "city_id": "novi-sad",
           "extraction_method": "manual_public_html_review.v1",
           "quote_currency": "RSD",
-          "pair_id": "RUB/RSD"
+          "pair_id": "RUB/RSD",
+          "evidence_class": "B"
         },
         {
           "pair_id": "HUF/RSD",
@@ -255,7 +269,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         },
         {
           "pair_id": "CAD/RSD",
@@ -274,7 +289,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         },
         {
           "pair_id": "BAM/RSD",
@@ -293,7 +309,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         }
       ],
       "pairs": {
@@ -362,7 +379,8 @@
         }
       },
       "status": "research_only",
-      "warning": "No dated, current pair is eligible for ranking; prior valid pairs retained where available"
+      "warning": "No dated, current pair is eligible for ranking; prior valid pairs retained where available",
+      "source_kind": "direct_provider"
     },
     "markovic": {
       "source_id": "markovic",
@@ -389,7 +407,8 @@
           "city_id": "novi-sad",
           "extraction_method": "manual_public_html_review.v1",
           "quote_currency": "RSD",
-          "pair_id": "EUR/RSD"
+          "pair_id": "EUR/RSD",
+          "evidence_class": "B"
         },
         {
           "pair_id": "AUD/RSD",
@@ -408,7 +427,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         },
         {
           "pair_id": "CAD/RSD",
@@ -427,7 +447,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         },
         {
           "pair_id": "BAM/RSD",
@@ -446,7 +467,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         },
         {
           "pair_id": "HUF/RSD",
@@ -465,7 +487,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         },
         {
           "pair_id": "CHF/RSD",
@@ -484,7 +507,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         },
         {
           "pair_id": "GBP/RSD",
@@ -503,7 +527,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "B"
         },
         {
           "pair_id": "USD/RSD",
@@ -522,7 +547,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": 109.20778758260457
+          "official_reference": 109.20778758260457,
+          "evidence_class": "B"
         }
       ],
       "pairs": {
@@ -584,7 +610,8 @@
         }
       },
       "status": "research_only",
-      "warning": "No dated, current pair is eligible for ranking; prior valid pairs retained where available"
+      "warning": "No dated, current pair is eligible for ranking; prior valid pairs retained where available",
+      "source_kind": "direct_provider"
     },
     "kursdanas": {
       "source_id": "kursdanas",
@@ -610,7 +637,8 @@
           "fetched_at": "2026-12-12T17:43:00Z",
           "city_id": "novi-sad",
           "extraction_method": "manual_aggregator_page_review.v1",
-          "pair_id": "EUR/RSD"
+          "pair_id": "EUR/RSD",
+          "evidence_class": "C"
         },
         {
           "pair_id": "USD/RSD",
@@ -629,7 +657,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": 109.20778758260457
+          "official_reference": 109.20778758260457,
+          "evidence_class": "C"
         },
         {
           "pair_id": "CHF/RSD",
@@ -648,7 +677,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "C"
         },
         {
           "pair_id": "GBP/RSD",
@@ -667,7 +697,8 @@
           "status": "undated",
           "eligible_for_engine": false,
           "warning": "No date attached to this rate table; observation is research only",
-          "official_reference": null
+          "official_reference": null,
+          "evidence_class": "C"
         }
       ],
       "pairs": {
@@ -701,7 +732,8 @@
         }
       },
       "status": "research_only",
-      "warning": "No dated, current pair is eligible for ranking; prior valid pairs retained where available"
+      "warning": "No dated, current pair is eligible for ranking; prior valid pairs retained where available",
+      "source_kind": "aggregator"
     },
     "avangard": {
       "source_id": "avangard",
@@ -718,7 +750,8 @@
       "city_scope_checked": {
         "moscow": "Official currency page observation 2026-08-06; stale, not current",
         "tver": "No Tver-specific rate verified; no Moscow rate inheritance"
-      }
+      },
+      "source_kind": "direct_provider"
     }
   },
   "history": [
@@ -728,7 +761,8 @@
       "rate_date": "2026-12-12",
       "status": "ok",
       "record_count": 3,
-      "warning": null
+      "warning": null,
+      "evidence_class": "C"
     },
     {
       "source_id": "europlus",
@@ -736,7 +770,8 @@
       "rate_date": null,
       "status": "research_only",
       "record_count": 3,
-      "warning": "Source showed relative update time only; exact rate date not visible. Research only."
+      "warning": "Source showed relative update time only; exact rate date not visible. Research only.",
+      "evidence_class": "C"
     },
     {
       "source_id": "isidora",
@@ -744,7 +779,8 @@
       "rate_date": null,
       "status": "research_only",
       "record_count": 3,
-      "warning": "Table and search cache disagreed; exact rate date not disclosed. Verify by phone."
+      "warning": "Table and search cache disagreed; exact rate date not disclosed. Verify by phone.",
+      "evidence_class": "C"
     },
     {
       "source_id": "markovic",
@@ -752,7 +788,8 @@
       "rate_date": "2026-09-11",
       "status": "stale",
       "record_count": 1,
-      "warning": "Course date 11.09.2026 13:38; no current quote."
+      "warning": "Course date 11.09.2026 13:38; no current quote.",
+      "evidence_class": "C"
     },
     {
       "source_id": "kursdanas",
@@ -760,7 +797,8 @@
       "rate_date": "2026-12-12",
       "status": "research_only",
       "record_count": 1,
-      "warning": "Aggregator lists branches and dates; use for discovery only, not calculation."
+      "warning": "Aggregator lists branches and dates; use for discovery only, not calculation.",
+      "evidence_class": "C"
     },
     {
       "source_id": "avangard",
@@ -768,63 +806,72 @@
       "rate_date": "2026-08-06",
       "status": "stale",
       "record_count": 0,
-      "warning": "No Tver-specific quote selector/value verified; do not reuse Moscow rates in Tver."
+      "warning": "No Tver-specific quote selector/value verified; do not reuse Moscow rates in Tver.",
+      "evidence_class": "C"
     },
     {
       "source_id": "tacka",
       "fetched_at": "2026-12-12T20:26:03Z",
       "rate_date": "2026-12-12",
       "status": "error",
-      "warning": "No dated, supported direct quote found"
+      "warning": "No dated, supported direct quote found",
+      "evidence_class": "C"
     },
     {
       "source_id": "europlus",
       "fetched_at": "2026-12-12T20:26:03Z",
       "rate_date": null,
       "status": "error",
-      "warning": "No dated, supported direct quote found"
+      "warning": "No dated, supported direct quote found",
+      "evidence_class": "C"
     },
     {
       "source_id": "isidora",
       "fetched_at": "2026-12-12T20:26:03Z",
       "rate_date": null,
       "status": "error",
-      "warning": "'pair_id'"
+      "warning": "'pair_id'",
+      "evidence_class": "C"
     },
     {
       "source_id": "markovic",
       "fetched_at": "2026-12-12T20:26:03Z",
       "rate_date": "2026-09-11",
       "status": "error",
-      "warning": "'pair_id'"
+      "warning": "'pair_id'",
+      "evidence_class": "C"
     },
     {
       "source_id": "kursdanas",
       "fetched_at": "2026-12-12T20:26:03Z",
       "rate_date": "2026-12-12",
       "status": "error",
-      "warning": "'pair_id'"
+      "warning": "'pair_id'",
+      "evidence_class": "C"
     },
     {
       "source_id": "avangard",
       "fetched_at": "2026-12-12T20:26:03Z",
       "rate_date": "2026-08-06",
       "status": "error",
-      "warning": "<urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1081)>"
+      "warning": "<urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1081)>",
+      "evidence_class": "C"
     },
     {
       "source_id": "tacka",
       "fetched_at": "2026-12-12T20:31:16Z",
       "rate_date": "2026-12-12",
       "status": "error",
-      "warning": "No dated, supported direct quote found"
+      "warning": "No dated, supported direct quote found",
+      "evidence_class": "C"
     },
     {
       "source_id": "europlus",
       "fetched_at": "2026-12-12T20:31:16Z",
       "rate_date": null,
       "status": "error",
-      "warning": "No dated, supported direct quote found"
+      "warning": "No dated, supported direct quote found",
+      "evidence_class": "C"
     },
     {
       "source_id": "isidora",
@@ -838,7 +885,8 @@
       "buy": 117.2,
       "sell": 118.2,
       "official_reference": 118.54510440161977,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -852,7 +900,8 @@
       "buy": 106.48,
       "sell": 111.39,
       "official_reference": 109.20778758260457,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -866,7 +915,8 @@
       "buy": 124.86,
       "sell": 128.9,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -880,7 +930,8 @@
       "buy": 138.0,
       "sell": 143.08,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -894,7 +945,8 @@
       "buy": 68.53,
       "sell": 72.28,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -908,7 +960,8 @@
       "buy": 1.14,
       "sell": 1.43,
       "official_reference": 1.3190349939983907,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -922,7 +975,8 @@
       "buy": 30.89,
       "sell": 34.08,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -936,7 +990,8 @@
       "buy": 73.3,
       "sell": 77.32,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -950,7 +1005,8 @@
       "buy": 58.68,
       "sell": 60.78,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -964,7 +1020,8 @@
       "buy": 117.0,
       "sell": 117.8,
       "official_reference": 118.54510440161977,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -978,7 +1035,8 @@
       "buy": 70.71,
       "sell": 73.41,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -992,7 +1050,8 @@
       "buy": 71.33,
       "sell": 74.03,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1006,7 +1065,8 @@
       "buy": 59.3,
       "sell": 60.3,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1020,7 +1080,8 @@
       "buy": 30.9,
       "sell": 33.79,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1034,7 +1095,8 @@
       "buy": 122.79,
       "sell": 127.0,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1048,7 +1110,8 @@
       "buy": 134.09,
       "sell": 138.09,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1062,7 +1125,8 @@
       "buy": 99.29,
       "sell": 102.09,
       "official_reference": 109.20778758260457,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "kursdanas",
@@ -1076,7 +1140,8 @@
       "buy": 117.4,
       "sell": 118.0,
       "official_reference": 118.54510440161977,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "kursdanas",
@@ -1090,7 +1155,8 @@
       "buy": 107.3,
       "sell": 110.25,
       "official_reference": 109.20778758260457,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "kursdanas",
@@ -1104,7 +1170,8 @@
       "buy": 124.77,
       "sell": 127.87,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "kursdanas",
@@ -1118,28 +1185,32 @@
       "buy": 138.31,
       "sell": 142.84,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "avangard",
       "fetched_at": "2026-12-12T20:31:16Z",
       "rate_date": "2026-08-06",
       "status": "error",
-      "warning": "<urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1081)>"
+      "warning": "<urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1081)>",
+      "evidence_class": "C"
     },
     {
       "source_id": "tacka",
       "fetched_at": "2026-12-12T20:36:44Z",
       "rate_date": "2026-12-12",
       "status": "error",
-      "warning": "No dated, supported direct quote found"
+      "warning": "No dated, supported direct quote found",
+      "evidence_class": "C"
     },
     {
       "source_id": "europlus",
       "fetched_at": "2026-12-12T20:36:44Z",
       "rate_date": null,
       "status": "error",
-      "warning": "No dated, supported direct quote found"
+      "warning": "No dated, supported direct quote found",
+      "evidence_class": "C"
     },
     {
       "source_id": "isidora",
@@ -1153,7 +1224,8 @@
       "buy": 117.2,
       "sell": 118.2,
       "official_reference": 118.54510440161977,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -1167,7 +1239,8 @@
       "buy": 106.48,
       "sell": 111.39,
       "official_reference": 109.20778758260457,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -1181,7 +1254,8 @@
       "buy": 124.86,
       "sell": 128.9,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -1195,7 +1269,8 @@
       "buy": 138.0,
       "sell": 143.08,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -1209,7 +1284,8 @@
       "buy": 68.53,
       "sell": 72.28,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -1223,7 +1299,8 @@
       "buy": 1.14,
       "sell": 1.43,
       "official_reference": 1.3190349939983907,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -1237,7 +1314,8 @@
       "buy": 30.89,
       "sell": 34.08,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -1251,7 +1329,8 @@
       "buy": 73.3,
       "sell": 77.32,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "isidora",
@@ -1265,7 +1344,8 @@
       "buy": 58.68,
       "sell": 60.78,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1279,7 +1359,8 @@
       "buy": 117.0,
       "sell": 117.8,
       "official_reference": 118.54510440161977,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1293,7 +1374,8 @@
       "buy": 70.71,
       "sell": 73.41,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1307,7 +1389,8 @@
       "buy": 71.33,
       "sell": 74.03,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1321,7 +1404,8 @@
       "buy": 59.3,
       "sell": 60.3,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1335,7 +1419,8 @@
       "buy": 30.9,
       "sell": 33.79,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1349,7 +1434,8 @@
       "buy": 122.79,
       "sell": 127.0,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1363,7 +1449,8 @@
       "buy": 134.09,
       "sell": 138.09,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1377,7 +1464,8 @@
       "buy": 99.29,
       "sell": 102.09,
       "official_reference": 109.20778758260457,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "kursdanas",
@@ -1391,7 +1479,8 @@
       "buy": 117.4,
       "sell": 118.0,
       "official_reference": 118.54510440161977,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "kursdanas",
@@ -1405,7 +1494,8 @@
       "buy": 107.3,
       "sell": 110.25,
       "official_reference": 109.20778758260457,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "kursdanas",
@@ -1419,7 +1509,8 @@
       "buy": 124.77,
       "sell": 127.87,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "kursdanas",
@@ -1433,35 +1524,40 @@
       "buy": 138.31,
       "sell": 142.84,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "avangard",
       "fetched_at": "2026-12-12T20:36:44Z",
       "rate_date": "2026-08-06",
       "status": "error",
-      "warning": "<urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1081)>"
+      "warning": "<urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1081)>",
+      "evidence_class": "C"
     },
     {
       "source_id": "tacka",
       "fetched_at": "2026-12-12T20:40:51Z",
       "rate_date": "2026-12-12",
       "status": "error",
-      "warning": "No dated, supported direct quote found"
+      "warning": "No dated, supported direct quote found",
+      "evidence_class": "C"
     },
     {
       "source_id": "europlus",
       "fetched_at": "2026-12-12T20:40:51Z",
       "rate_date": null,
       "status": "error",
-      "warning": "No dated, supported direct quote found"
+      "warning": "No dated, supported direct quote found",
+      "evidence_class": "C"
     },
     {
       "source_id": "isidora",
       "fetched_at": "2026-12-12T20:40:51Z",
       "rate_date": null,
       "status": "error",
-      "warning": "<urlopen error [Errno 101] Network is unreachable>"
+      "warning": "<urlopen error [Errno 101] Network is unreachable>",
+      "evidence_class": "C"
     },
     {
       "source_id": "markovic",
@@ -1475,7 +1571,8 @@
       "buy": 117.0,
       "sell": 117.8,
       "official_reference": 118.54510440161977,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1489,7 +1586,8 @@
       "buy": 70.71,
       "sell": 73.41,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1503,7 +1601,8 @@
       "buy": 71.33,
       "sell": 74.03,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1517,7 +1616,8 @@
       "buy": 59.3,
       "sell": 60.3,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1531,7 +1631,8 @@
       "buy": 30.9,
       "sell": 33.79,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1545,7 +1646,8 @@
       "buy": 122.79,
       "sell": 127.0,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1559,7 +1661,8 @@
       "buy": 134.09,
       "sell": 138.09,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "markovic",
@@ -1573,7 +1676,8 @@
       "buy": 99.29,
       "sell": 102.09,
       "official_reference": 109.20778758260457,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "B"
     },
     {
       "source_id": "kursdanas",
@@ -1587,7 +1691,8 @@
       "buy": 117.4,
       "sell": 118.0,
       "official_reference": 118.54510440161977,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "kursdanas",
@@ -1601,7 +1706,8 @@
       "buy": 107.3,
       "sell": 110.25,
       "official_reference": 109.20778758260457,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "kursdanas",
@@ -1615,7 +1721,8 @@
       "buy": 124.77,
       "sell": 127.87,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "kursdanas",
@@ -1629,14 +1736,16 @@
       "buy": 138.31,
       "sell": 142.84,
       "official_reference": null,
-      "warning": "No date attached to this rate table; observation is research only"
+      "warning": "No date attached to this rate table; observation is research only",
+      "evidence_class": "C"
     },
     {
       "source_id": "avangard",
       "fetched_at": "2026-12-12T20:40:51Z",
       "rate_date": "2026-08-06",
       "status": "error",
-      "warning": "<urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1081)>"
+      "warning": "<urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1081)>",
+      "evidence_class": "C"
     }
   ],
   "conditions_history": []

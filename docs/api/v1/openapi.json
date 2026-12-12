@@ -1,18 +1,152 @@
 {
   "openapi": "3.1.0",
-  "info": {"title": "MACO FX published data", "version": "1.0.0", "description": "Read-only static JSON interface on GitHub Pages. No paid API, account or database."},
-  "servers": [{"url": "https://kavalkala-bit.github.io/MACO-FX"}],
+  "info": {
+    "title": "MACO FX published data",
+    "version": "1.0.0",
+    "description": "Read-only static JSON interface on GitHub Pages. JSON files are published at the site root because the Pages artifact is the docs directory."
+  },
+  "servers": [
+    {
+      "url": "https://kavalkala-bit.github.io"
+    }
+  ],
   "paths": {
-    "/docs/rates.json": {"get": {"operationId": "getRateSnapshot", "responses": {"200": {"description": "Published rates and official reference", "content": {"application/json": {"schema": {"type": "object", "required": ["schema", "as_of", "providers", "market"]}}}}}},
-    "/docs/geography.json": {"get": {"operationId": "getGeography", "responses": {"200": {"description": "Countries, cities and service locations", "content": {"application/json": {"schema": {"type": "object", "required": ["schema", "cities", "locations"]}}}}}},
-    "/docs/commercial_quotes.json": {"get": {"operationId": "getCommercialQuotes", "responses": {"200": {"description": "Quote pairs, source lineage, dates and observed history", "content": {"application/json": {"schema": {"type": "object", "required": ["schema", "sources", "history"]}}}}}},
-    "/docs/commercial_update_log.json": {"get": {"operationId": "getCommercialUpdateLog", "responses": {"200": {"description": "Most recent adapter attempts and errors", "content": {"application/json": {"schema": {"type": "object"}}}}}},
-    "/docs/discovery.json": {"get": {"operationId": "getCatalogCandidates", "responses": {"200": {"description": "Unquoted discovery candidates; never executable routes", "content": {"application/json": {"schema": {"type": "object", "required": ["schema", "candidates"]}}}}}}
+    "/MACO-FX/api/v1/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpec",
+        "responses": {
+          "200": {
+            "description": "This read-only API description",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "openapi",
+                    "info",
+                    "paths"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/MACO-FX/rates.json": {
+      "get": {
+        "operationId": "getRateSnapshot",
+        "responses": {
+          "200": {
+            "description": "Published rates and official reference",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema",
+                    "as_of",
+                    "providers",
+                    "market"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/MACO-FX/geography.json": {
+      "get": {
+        "operationId": "getGeography",
+        "responses": {
+          "200": {
+            "description": "Countries, cities and service locations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema",
+                    "cities",
+                    "locations"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/MACO-FX/commercial_quotes.json": {
+      "get": {
+        "operationId": "getCommercialQuotes",
+        "responses": {
+          "200": {
+            "description": "Quote pairs, source lineage, quote date and observation time",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema",
+                    "sources",
+                    "history"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/MACO-FX/commercial_update_log.json": {
+      "get": {
+        "operationId": "getCommercialUpdateLog",
+        "responses": {
+          "200": {
+            "description": "Most recent adapter attempts and per-source status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/MACO-FX/discovery.json": {
+      "get": {
+        "operationId": "getCatalogCandidates",
+        "responses": {
+          "200": {
+            "description": "Unquoted discovery candidates; never executable routes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema",
+                    "candidates"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "components": {
     "schemas": {
-      "Observation": {"$ref": "./observations.schema.json"},
-      "CatalogProposal": {"$ref": "./catalog-proposal.schema.json"}
+      "Observation": {
+        "$ref": "./observations.schema.json"
+      },
+      "CatalogProposal": {
+        "$ref": "./catalog-proposal.schema.json"
+      }
     },
     "x-proposal-intake": {
       "method": "Export a catalog proposal JSON from the app and attach it to a GitHub issue using the catalog-proposal issue form. Static GitHub Pages does not implement POST or send notifications.",

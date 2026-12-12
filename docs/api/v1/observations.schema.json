@@ -1,36 +1,111 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://kavalkala-bit.github.io/MACO-FX/docs/api/v1/observations.schema.json",
+  "$id": "https://kavalkala-bit.github.io/MACO-FX/api/v1/observations.schema.json",
   "title": "MACO FX local observations",
   "type": "object",
-  "required": ["schema", "observations"],
+  "required": [
+    "schema",
+    "observations"
+  ],
   "properties": {
-    "schema": {"const": "maco-fx.observations.v1"},
+    "schema": {
+      "const": "maco-fx.observations.v1"
+    },
     "observations": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "schema", "created_at", "from_amount", "from_currency", "to_currency", "start", "end", "delivery"],
+        "required": [
+          "id",
+          "schema",
+          "created_at",
+          "from_amount",
+          "from_currency",
+          "to_currency",
+          "start",
+          "end",
+          "delivery"
+        ],
         "properties": {
-          "id": {"type": "string", "format": "uuid"},
-          "schema": {"const": "maco-fx.observation.v1"},
-          "created_at": {"type": "string", "format": "date-time"},
-          "from_amount": {"type": "number", "exclusiveMinimum": 0},
-          "from_currency": {"enum": ["RUB", "RSD", "EUR", "USD"]},
-          "to_currency": {"enum": ["RUB", "RSD", "EUR", "USD"]},
-          "start": {"type": "string", "minLength": 1},
-          "end": {"type": "string", "minLength": 1},
-          "start_city": {"type": "string"},
-          "end_city": {"type": "string"},
-          "allow_local_movement": {"type": "boolean"},
-          "allow_intercity_travel": {"type": "boolean"},
-          "allow_border_crossing": {"type": "boolean"},
-          "carry_cash": {"type": "boolean"},
-          "local_cost": {"type": "number", "minimum": 0},
-          "intercity_cost": {"type": "number", "minimum": 0},
-          "border_cost": {"type": "number", "minimum": 0},
-          "target_rate": {"type": ["number", "null"], "exclusiveMinimum": 0},
-          "delivery": {"const": "inactive"}
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "schema": {
+            "const": "maco-fx.observation.v1"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "from_amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "from_currency": {
+            "enum": [
+              "RUB",
+              "RSD",
+              "EUR",
+              "USD"
+            ]
+          },
+          "to_currency": {
+            "enum": [
+              "RUB",
+              "RSD",
+              "EUR",
+              "USD"
+            ]
+          },
+          "start": {
+            "type": "string",
+            "minLength": 1
+          },
+          "end": {
+            "type": "string",
+            "minLength": 1
+          },
+          "start_city": {
+            "type": "string"
+          },
+          "end_city": {
+            "type": "string"
+          },
+          "allow_local_movement": {
+            "type": "boolean"
+          },
+          "allow_intercity_travel": {
+            "type": "boolean"
+          },
+          "allow_border_crossing": {
+            "type": "boolean"
+          },
+          "carry_cash": {
+            "type": "boolean"
+          },
+          "local_cost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "intercity_cost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "border_cost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "target_rate": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "exclusiveMinimum": 0
+          },
+          "delivery": {
+            "const": "inactive"
+          }
         },
         "additionalProperties": false
       }
