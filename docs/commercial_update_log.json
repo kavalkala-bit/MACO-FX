@@ -1,48 +1,54 @@
 {
   "schema": "maco-fx.commercial-log.v1",
-  "updated_at": "2026-12-12T17:43:00Z",
+  "updated_at": "2026-12-12T20:26:03Z",
   "sources": [
     {
       "source_id": "tacka",
-      "status": "ok",
-      "fetched_at": "2026-12-12T17:43:00Z",
-      "rate_date": "2026-12-12",
-      "warning": null
+      "status": "error",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "last_valid_fetched_at": "2026-12-12T17:43:00Z",
+      "pairs": [],
+      "error": "No dated, supported direct quote found"
     },
     {
       "source_id": "europlus",
-      "status": "research_only",
-      "fetched_at": "2026-12-12T17:43:00Z",
-      "rate_date": null,
-      "warning": "Source showed relative update time only; exact rate date not visible. Research only."
+      "status": "error",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "last_valid_fetched_at": "2026-12-12T17:43:00Z",
+      "pairs": [],
+      "error": "No dated, supported direct quote found"
     },
     {
       "source_id": "isidora",
-      "status": "research_only",
-      "fetched_at": "2026-12-12T17:43:00Z",
-      "rate_date": null,
-      "warning": "Table and search cache disagreed; exact rate date not disclosed. Verify by phone."
+      "status": "error",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "last_valid_fetched_at": "2026-12-12T17:43:00Z",
+      "pairs": [],
+      "error": "'pair_id'"
     },
     {
       "source_id": "markovic",
-      "status": "stale",
-      "fetched_at": "2026-12-12T17:43:00Z",
-      "rate_date": "2026-09-11",
-      "warning": "Course date 11.09.2026 13:38; no current quote."
+      "status": "error",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "last_valid_fetched_at": "2026-12-12T17:43:00Z",
+      "pairs": [],
+      "error": "'pair_id'"
     },
     {
       "source_id": "kursdanas",
-      "status": "research_only",
-      "fetched_at": "2026-12-12T17:43:00Z",
-      "rate_date": "2026-12-12",
-      "warning": "Aggregator lists branches and dates; use for discovery only, not calculation."
+      "status": "error",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "last_valid_fetched_at": "2026-12-12T17:43:00Z",
+      "pairs": [],
+      "error": "'pair_id'"
     },
     {
       "source_id": "avangard",
-      "status": "stale",
-      "fetched_at": "2026-12-12T17:43:00Z",
-      "rate_date": "2026-08-06",
-      "warning": "No Tver-specific quote selector/value verified; do not reuse Moscow rates in Tver."
+      "status": "error",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "last_valid_fetched_at": "2026-12-12T17:43:00Z",
+      "pairs": [],
+      "error": "<urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1081)>"
     }
   ]
 }

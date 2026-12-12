@@ -1,6 +1,6 @@
 {
   "schema": "maco-fx.commercial-quotes.v1",
-  "updated_at": "2026-12-12T17:43:00Z",
+  "updated_at": "2026-12-12T20:26:03Z",
   "sources": {
     "tacka": {
       "source_id": "tacka",
@@ -303,6 +303,48 @@
       "status": "stale",
       "record_count": 0,
       "warning": "No Tver-specific quote selector/value verified; do not reuse Moscow rates in Tver."
+    },
+    {
+      "source_id": "tacka",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "rate_date": "2026-12-12",
+      "status": "error",
+      "warning": "No dated, supported direct quote found"
+    },
+    {
+      "source_id": "europlus",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "rate_date": null,
+      "status": "error",
+      "warning": "No dated, supported direct quote found"
+    },
+    {
+      "source_id": "isidora",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "rate_date": null,
+      "status": "error",
+      "warning": "'pair_id'"
+    },
+    {
+      "source_id": "markovic",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "rate_date": "2026-09-11",
+      "status": "error",
+      "warning": "'pair_id'"
+    },
+    {
+      "source_id": "kursdanas",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "rate_date": "2026-12-12",
+      "status": "error",
+      "warning": "'pair_id'"
+    },
+    {
+      "source_id": "avangard",
+      "fetched_at": "2026-12-12T20:26:03Z",
+      "rate_date": "2026-08-06",
+      "status": "error",
+      "warning": "<urlopen error [SSL: UNSAFE_LEGACY_RENEGOTIATION_DISABLED] unsafe legacy renegotiation disabled (_ssl.c:1081)>"
     }
   ],
   "conditions_history": []
