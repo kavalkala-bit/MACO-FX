@@ -1,6 +1,6 @@
 {
   "schema": "maco-fx.discovery.v1",
-  "updated_at": "2026-12-12T20:36:49Z",
+  "updated_at": "2026-12-12T20:41:34Z",
   "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
   "status": "ok",
   "candidates": [
@@ -58,30 +58,6 @@
       "limits": "App limit 3,500 EUR equivalent per transfer; 10,000 USD equivalent per day and per month, according to the public page.",
       "identification": "Recipient details required; current sender verification requirements should be checked in the app.",
       "evidence": "Official KWIKPAY page states Serbia cash payout in EUR through 500+ TransferNova partner offices, card funding from Russian banks, fee and limits. No exact unauthenticated RUB→EUR final quote is exposed."
-    },
-    {
-      "id": "nbs-tina-tim",
-      "name": "Мењачница \" TINA-TIM \"",
-      "city": "novi-sad",
-      "address": "7510 | \" TINA-TIM \" | Нови Сад",
-      "status": "registry_candidate",
-      "rate_available": false,
-      "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
-      "checked_at": "2026-12-12T20:36:49Z",
-      "origin": "nbs_directory",
-      "evidence": "NBS public registry listing only; verify current active status and cash/currency service directly."
-    },
-    {
-      "id": "nbs-ns-group-nekretnine",
-      "name": "''NS-GROUP NEKRETNINE'' д.о.о.",
-      "city": "novi-sad",
-      "address": "9556 | \"48 SATA\" | Нови Сад",
-      "status": "registry_candidate",
-      "rate_available": false,
-      "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
-      "checked_at": "2026-12-12T20:36:49Z",
-      "origin": "nbs_directory",
-      "evidence": "NBS public registry listing only; verify current active status and cash/currency service directly."
     }
   ],
   "warning": "Registry presence does not confirm currency availability or a current quote."
