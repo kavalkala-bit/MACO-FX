@@ -30,6 +30,16 @@
       "evidence": "Снимок V1; при повторном открытии сайт выдал проверку доступа.",
       "sourceDate": "11.12.2026",
       "place": "RS",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "location_ids": [
+        "tacka-gajeva-5",
+        "tacka-bulevar-oslobodjenja-78",
+        "tacka-rumenacka-13"
+      ],
+      "funds_form": [
+        "cash"
+      ],
       "address": "Gajeva 5; Bulevar oslobođenja 78; Rumenačka 13",
       "phone": "+381 21 662 2077"
     },
@@ -63,6 +73,15 @@
       "evidence": "Официальный сайт: таблица RUB 1,11 / 1,40, в поисковом фрагменте 1,13 / 1,42; дата котировки не подтверждена. Звонок обязателен.",
       "sourceDate": "Снимок 08–11.12",
       "place": "RS",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "location_ids": [
+        "isidora-kolo-sestara-13b",
+        "isidora-zeleznicka-19"
+      ],
+      "funds_form": [
+        "cash"
+      ],
       "address": "Kolo srpskih sestara 13b; Železnička 19",
       "phone": "+381 63 501 355"
     },
@@ -96,6 +115,12 @@
       "evidence": "Снимок V1; повторно таблица не прочитана.",
       "sourceDate": "Снимок 06–11.12",
       "place": "RS",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "location_id": "europlus-brace-ribnikar-57",
+      "funds_form": [
+        "cash"
+      ],
       "address": "Braće Ribnikar 57",
       "phone": "+381 61 112 1048"
     },
@@ -129,6 +154,12 @@
       "evidence": "Снимок V1; наличие, лицензия и исполнимость конкретной операции требуют подтверждения.",
       "sourceDate": "09.12.2026",
       "place": "RU",
+      "country_id": "RU",
+      "city_id": "moscow",
+      "location_id": "transstroy-skhodnenskaya",
+      "funds_form": [
+        "cash"
+      ],
       "address": "Москва, ДО Сходненская",
       "phone": ""
     },
@@ -157,6 +188,12 @@
       "evidence": "Снимок V1 из агрегатора; проверить конкретное отделение.",
       "sourceDate": "11.12, агрегатор",
       "place": "RU",
+      "country_id": "RU",
+      "city_id": "moscow",
+      "location_id": "avangard-moscow-unspecified",
+      "funds_form": [
+        "cash"
+      ],
       "address": "Москва, отделение уточнить",
       "phone": ""
     },
@@ -190,6 +227,13 @@
       "evidence": "Снимок V1; наличие, лицензия и исполнимость конкретной операции требуют подтверждения.",
       "sourceDate": "11.12.2026, онлайн-лист",
       "place": "RS",
+      "country_id": "RS",
+      "city_id": "*",
+      "location_id": "postanska-online-account",
+      "remote": true,
+      "funds_form": [
+        "bank"
+      ],
       "address": "Сербия, конвертация на счете",
       "phone": ""
     },
@@ -199,7 +243,23 @@
       "type": "bank",
       "base": "RSD",
       "url": "https://www.raiffeisenbank.rs/sr/common/kursna-lista.html",
-      "q": {"RUB": [0.8533, 1.7721, 0], "EUR": [114.6721, 120.6735, 0], "USD": [102.7096, 113.4131, 0]},
+      "q": {
+        "RUB": [
+          0.8533,
+          1.7721,
+          0
+        ],
+        "EUR": [
+          114.6721,
+          120.6735,
+          0
+        ],
+        "USD": [
+          102.7096,
+          113.4131,
+          0
+        ]
+      },
       "id": "raiffeisen-rs",
       "tier": "B",
       "status": "reference",
@@ -207,6 +267,13 @@
       "evidence": "Официальный лист банка, действует с 10.12.2026. Использованы курсы по безналичным операциям; комиссии, применимость к конкретному счету и доступность RUB проверить в банке.",
       "sourceDate": "10.12.2026",
       "place": "RS",
+      "country_id": "RS",
+      "city_id": "*",
+      "location_id": "raiffeisen-online-account",
+      "remote": true,
+      "funds_form": [
+        "bank"
+      ],
       "address": "Сербия; отделение и операция уточнить",
       "phone": ""
     },
@@ -216,7 +283,23 @@
       "type": "cash",
       "base": "RSD",
       "url": "https://www.bancaintesa.rs/en/stanovnistvo/kursna-lista.html",
-      "q": {"RUB": [1.1814, 1.4440, 0], "EUR": [116.2019, 119.1437, 0], "USD": [102.7096, 113.5212, 0]},
+      "q": {
+        "RUB": [
+          1.1814,
+          1.444,
+          0
+        ],
+        "EUR": [
+          116.2019,
+          119.1437,
+          0
+        ],
+        "USD": [
+          102.7096,
+          113.5212,
+          0
+        ]
+      },
       "id": "banca-intesa-rs",
       "tier": "B",
       "status": "stale",
@@ -246,8 +329,27 @@
       "tier": "B",
       "status": "quote_required",
       "url": "https://kwikpay.ru/transfers/serbia",
-      "address": "Россия ↔ Сербия; сеть TransferNova",
-      "evidence": "Направления заявлены; итог, лимиты, комиссия, доступный пункт и способ выплаты проверяются в приложении."
+      "address": "Дистанционно из поддерживаемого города; выдача EUR в сети TransferNova в Сербии",
+      "remote": true,
+      "location_id": "kwikpay-remote",
+      "funds_in": [
+        "bank_card"
+      ],
+      "funds_out": [
+        "cash",
+        "bank_card"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "EUR"
+      ],
+      "fees": "Официальная страница: 100 RUB при сумме перевода до эквивалента 5000 RUB; выше — комиссия 0. Банк-эмитент может отдельно взять до 2%. Курс — только из формы на момент оформления.",
+      "limits": "До 3500 EUR эквивалента за перевод; дневной и месячный лимиты — до 10000 USD эквивалента каждый.",
+      "identification": "Банковская карта РФ и данные получателя; при получении наличных нужен документ. Точные требования приложения проверять в операции.",
+      "checked_at": "2026-12-12",
+      "evidence": "Официальная страница направления подтверждает оплату с карт российских банков и выдачу EUR через сеть TransferNova. Без актуального курса и итоговой суммы маршрут не ранжируется."
     },
     {
       "id": "unistream",
@@ -257,7 +359,26 @@
       "status": "quote_required",
       "url": "https://unistream.ru/transfers/serbia",
       "address": "Россия → Сербия",
-      "evidence": "Официальная страница направления; фактическая доступность, санкционные ограничения и пункт выплаты не проверены."
+      "remote": true,
+      "location_id": "unistream-remote",
+      "funds_in": [
+        "cash_at_office",
+        "bank_card"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "EUR"
+      ],
+      "fees": "Публичная страница обещает комиссию от 0%; точная комиссия и курс рассчитываются при оформлении.",
+      "limits": "Точные минимум/максимум для текущего направления в открытой странице не указаны; проверять в форме.",
+      "identification": "Отправителю и получателю требуется документ, удостоверяющий личность; касса может запросить дополнительные документы.",
+      "checked_at": "2026-12-12",
+      "evidence": "Официальная страница направления подтверждает RUB→EUR, наличную отправку в офисе или онлайн с карты российского банка и выдачу наличных у платёжных партнёров Сербии. Без курса и точного тарифа не ранжируется."
     },
     {
       "id": "multitransfer",
@@ -267,7 +388,29 @@
       "status": "quote_required",
       "url": "https://multitransfer.ru/transfer/serbia",
       "address": "Россия → Сербия",
-      "evidence": "Официальная страница направления; валюта, курс, способ получения и доступность требуют проверки."
+      "remote": true,
+      "location_id": "multitransfer-remote",
+      "funds_in": [
+        "bank_card",
+        "mobile_balance",
+        "cash_at_supported_salon"
+      ],
+      "funds_out": [
+        "cash",
+        "bank_card",
+        "bank_account"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "EUR"
+      ],
+      "fees": "МТС заявляет отсутствие комиссии по сервису; возможны затраты на пополнение исходного мобильного счёта/карты. Точный курс показывается в форме.",
+      "limits": "Условия зависят от выбранного способа получения и направления; проверять в форме.",
+      "identification": "Латинское написание ФИО как в документе получателя; для наличной выдачи паспорт и код перевода.",
+      "checked_at": "2026-12-12",
+      "evidence": "На официальной странице МТС MultiTransfer назван партнёрским сервисом. Отдельный актуальный тариф/публичный API MultiTransfer не подтверждён; в рейтинге не участвует."
     },
     {
       "id": "atb",
@@ -338,6 +481,193 @@
       "url": "https://nbs.rs/en/finansijske-institucije/pi-ien/",
       "address": "Сербия; справочник организаций, не перевод",
       "evidence": "NBS публикует реестры лицензированных платёжных и электронно-денежных организаций и их уполномоченных агентов. Каждый маршрут и условия перевода проверяются отдельно."
+    },
+    {
+      "id": "mts-serbia",
+      "name": "МТС / Мой МТС — международный перевод в Сербию",
+      "type": "transfer",
+      "tier": "B",
+      "status": "quote_required",
+      "url": "https://tver.mts.ru/personal/servisy/perevody-za-granicu",
+      "remote": true,
+      "location_id": "mts-remote",
+      "funds_in": [
+        "bank_card",
+        "mobile_balance"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "EUR"
+      ],
+      "fees": "Страница МТС заявляет комиссию 0 по переводу. Комиссия пополнения мобильного счёта может быть до 1% при некоторых способах; курс конвертации показывается в приложении.",
+      "limits": "До 400000 RUB за операцию, 800000 RUB в сутки и 1000000 RUB в месяц по текущей странице МТС.",
+      "identification": "Получателю наличных нужны паспорт и код назначения платежа; отправка требует входа в приложение и данных получателя.",
+      "checked_at": "2026-12-12",
+      "evidence": "Официальная страница МТС для Тверской области подтверждает перевод из приложения/салона, RUB-списание и вариант наличной выдачи. Не найден публичный тарифный курс; конкретный салон и приём наличных на отправке уточнить."
+    },
+    {
+      "id": "tbank-serbia-card",
+      "name": "Т-Банк — перевод на карту в Сербии",
+      "type": "transfer",
+      "tier": "B",
+      "status": "quote_required",
+      "url": "https://www.tbank.ru/bank/help/cross-border/directions/s/rs/",
+      "remote": true,
+      "location_id": "tbank-remote",
+      "funds_in": [
+        "bank_account",
+        "bank_card"
+      ],
+      "funds_out": [
+        "bank_card"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "RUB",
+        "EUR",
+        "RSD"
+      ],
+      "fees": "Без комиссии до 20000 RUB/месяц; Pro — до 50000; Premium — до 100000. Сверх своего порога — 1% суммы превышения. Не учитывает возможные комиссии и конвертацию банка получателя.",
+      "limits": "До 1000000 RUB за перевод и 5000000 RUB в месяц; ограничения отдельных карт/получателей возможны.",
+      "identification": "Клиентский счёт/карта Т-Банка и номер карты получателя; банк может запросить дополнительную проверку.",
+      "checked_at": "2026-12-12",
+      "evidence": "Официальная справка Т-Банка подтверждает переводы на карты банков Сербии с рублёвого счёта. Это дистанционный банковский канал, не приём наличных. Для наличных нужен подтверждённый отдельный cash-in шаг."
+    },
+    {
+      "id": "otp-bank-ru-serbia-rub",
+      "name": "ОТП Банк Россия — рублёвый перевод в Сербию",
+      "type": "transfer",
+      "tier": "B",
+      "status": "quote_required",
+      "url": "https://www.otpbank.ru/retail/bank-services/transfers-in-rubles/",
+      "remote": true,
+      "location_id": "otp-ru-remote",
+      "funds_in": [
+        "bank_account",
+        "bank_card"
+      ],
+      "funds_out": [
+        "bank_account"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "RUB"
+      ],
+      "fees": "Тариф зависит от выбранного способа и отображается в форме/действующем тарифе банка; точная сумма для Сербии не подтверждена.",
+      "limits": "Лимиты и доступность на стороне банка и корреспондента проверять до подтверждения.",
+      "identification": "Клиентский счёт ОТП, реквизиты получателя и назначение платежа; банк может запросить подтверждающие документы.",
+      "checked_at": "2026-12-12",
+      "evidence": "Официальная страница ОТП перечисляет Сербию среди направлений рублёвых переводов. Способ зачисления — банковский счёт, не наличная выдача; маршрут без точного тарифа и подтверждения получателя не ранжируется."
+    },
+    {
+      "id": "avangard-tver",
+      "name": "Банк Авангард — кассовые пункты Твери",
+      "type": "cash_in",
+      "tier": "B",
+      "status": "quote_required",
+      "url": "https://www.avangard.ru/rus/about/office/tver/",
+      "remote": false,
+      "location_ids": [
+        "avangard-tver-svobodny-9",
+        "avangard-tver-mozhaisky-60"
+      ],
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "bank_card",
+        "bank_account"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "RUB"
+      ],
+      "fees": "Не подтверждена для пополнения конкретной карты/счёта; не считать бесплатной.",
+      "limits": "Не опубликованы для выбранного получателя; уточнить у офиса.",
+      "identification": "Паспорт и принадлежность карты/счёта уточнить у банка.",
+      "checked_at": "2026-12-12",
+      "evidence": "Официальный перечень указывает два пункта Авангарда в Твери и операции с картсчётом, но не подтверждает конкретный RUB cash-in на произвольную карту. Только точная локальная котировка может создать первый шаг денежного маршрута.",
+      "country_id": "RU",
+      "city_id": "tver"
+    },
+    {
+      "id": "beeline-tver-cash-points",
+      "name": "Билайн — салоны/пункты приёма наличных (кандидат)",
+      "type": "cash_in",
+      "tier": "C",
+      "status": "research",
+      "url": "https://www.beeline.ru/",
+      "remote": false,
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [],
+      "fees": "Не проверена",
+      "limits": "Не проверены",
+      "identification": "Не проверена",
+      "checked_at": "2026-12-12",
+      "evidence": "Не подтверждена услуга внесения RUB на конкретную российскую карту/кошелёк в Твери. Не использовать как шаг маршрута до проверки адреса и тарифа."
+    },
+    {
+      "id": "megafon-tver-cash-points",
+      "name": "МегаФон — салоны/пункты приёма наличных (кандидат)",
+      "type": "cash_in",
+      "tier": "C",
+      "status": "research",
+      "url": "https://megafon.ru/",
+      "remote": false,
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [],
+      "fees": "Не проверена",
+      "limits": "Не проверены",
+      "identification": "Не проверена",
+      "checked_at": "2026-12-12",
+      "evidence": "Не подтверждена услуга внесения RUB на конкретную российскую карту/кошелёк в Твери. Не использовать как шаг маршрута до проверки адреса и тарифа."
+    },
+    {
+      "id": "tbank-tver-cash-in",
+      "name": "Т-Банк — внесение наличных в Твери на карту/счёт",
+      "type": "cash_in",
+      "tier": "B",
+      "status": "quote_required",
+      "url": "https://www.tbank.ru/bank/help/interfaces/atm/about/terms-of-use/",
+      "remote": false,
+      "country_id": "RU",
+      "city_id": "tver",
+      "location_ids": [
+        "tbank-tver-dynamic-map"
+      ],
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "bank_card",
+        "bank_account"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "RUB"
+      ],
+      "fees": "Собственные банкоматы Т-Банка принимают RUB без комиссии на дебетовую карту. Партнёры: до 150000 RUB за расчётный период без комиссии, затем 2% от превышения; остаток бесплатного лимита нужно проверить в приложении.",
+      "limits": "В собственном банкомате по карте до 1000000 RUB за операцию; пополнение по SMS/QR до 150000 RUB и максимум 15000 RUB за операцию. Фактический лимит зависит от метода/карты.",
+      "identification": "Для внесения по QR/коду — карта/код клиента и SMS-подтверждение; у партнёра могут попросить паспорт.",
+      "checked_at": "2026-12-12",
+      "evidence": "Официальная справка Т-Банка подтверждает наличное пополнение карт и комиссии/лимиты. Публичный каталог конкретных активных точек Твери не выгружен; выбрать адрес и доступность наличного приёма на динамической карте перед визитом. Это только шаг cash-in, не международный перевод."
     }
   ],
   "offers": [],

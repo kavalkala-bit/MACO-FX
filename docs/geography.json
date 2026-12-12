@@ -1,0 +1,515 @@
+{
+  "schema": "maco-fx.geography.v1",
+  "countries": [
+    {
+      "country_id": "RU",
+      "name": "Россия"
+    },
+    {
+      "country_id": "RS",
+      "name": "Сербия"
+    }
+  ],
+  "cities": [
+    {
+      "city_id": "moscow",
+      "country_id": "RU",
+      "name": "Москва"
+    },
+    {
+      "city_id": "tver",
+      "country_id": "RU",
+      "name": "Тверь"
+    },
+    {
+      "city_id": "novi-sad",
+      "country_id": "RS",
+      "name": "Нови-Сад"
+    }
+  ],
+  "locations": [
+    {
+      "location_id": "tacka-gajeva-5",
+      "provider_id": "tacka",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "name": "Tačka",
+      "address": "Novi Sad, Gajeva 5",
+      "contacts": {
+        "phone": "+381 21 662 2077"
+      },
+      "hours": null,
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB",
+        "EUR",
+        "USD"
+      ],
+      "currencies_out": [
+        "RSD"
+      ],
+      "fees": "Уточнить в обменнике",
+      "limits": "Наличие и сумма уточнить",
+      "identification": "Уточнить в обменнике",
+      "status": "reference",
+      "source": "https://www.menjacnicatacka.co.rs/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "location_id": "tacka-bulevar-oslobodjenja-78",
+      "provider_id": "tacka",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "name": "Tačka",
+      "address": "Novi Sad, Bulevar oslobođenja 78",
+      "contacts": {
+        "phone": "+381 21 662 2077"
+      },
+      "hours": null,
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB",
+        "EUR",
+        "USD"
+      ],
+      "currencies_out": [
+        "RSD"
+      ],
+      "fees": "Уточнить в обменнике",
+      "limits": "Наличие и сумма уточнить",
+      "identification": "Уточнить в обменнике",
+      "status": "reference",
+      "source": "https://www.menjacnicatacka.co.rs/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "location_id": "tacka-rumenacka-13",
+      "provider_id": "tacka",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "name": "Tačka",
+      "address": "Novi Sad, Rumenačka 13",
+      "contacts": {
+        "phone": "+381 21 662 2077"
+      },
+      "hours": null,
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB",
+        "EUR",
+        "USD"
+      ],
+      "currencies_out": [
+        "RSD"
+      ],
+      "fees": "Уточнить в обменнике",
+      "limits": "Наличие и сумма уточнить",
+      "identification": "Уточнить в обменнике",
+      "status": "reference",
+      "source": "https://www.menjacnicatacka.co.rs/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "location_id": "isidora-kolo-sestara-13b",
+      "provider_id": "isidora",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "name": "Isidora",
+      "address": "Novi Sad, Kolo srpskih sestara 13b",
+      "contacts": {
+        "phone": "+381 63 501 355"
+      },
+      "hours": null,
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB",
+        "EUR",
+        "USD"
+      ],
+      "currencies_out": [
+        "RSD"
+      ],
+      "fees": "Уточнить в обменнике",
+      "limits": "Наличие и сумма уточнить",
+      "identification": "Уточнить в обменнике",
+      "status": "stale",
+      "source": "https://menjacniceisidora.rs/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "location_id": "isidora-zeleznicka-19",
+      "provider_id": "isidora",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "name": "Isidora",
+      "address": "Novi Sad, Železnička 19",
+      "contacts": {
+        "phone": "+381 63 501 355"
+      },
+      "hours": null,
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB",
+        "EUR",
+        "USD"
+      ],
+      "currencies_out": [
+        "RSD"
+      ],
+      "fees": "Уточнить в обменнике",
+      "limits": "Наличие и сумма уточнить",
+      "identification": "Уточнить в обменнике",
+      "status": "stale",
+      "source": "https://menjacniceisidora.rs/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "location_id": "europlus-brace-ribnikar-57",
+      "provider_id": "europlus",
+      "country_id": "RS",
+      "city_id": "novi-sad",
+      "name": "Euro Plus",
+      "address": "Novi Sad, Braće Ribnikar 57",
+      "contacts": {
+        "phone": "+381 61 112 1048"
+      },
+      "hours": null,
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB",
+        "EUR",
+        "USD"
+      ],
+      "currencies_out": [
+        "RSD"
+      ],
+      "fees": "Уточнить",
+      "limits": "Уточнить",
+      "identification": "Уточнить",
+      "status": "stale",
+      "source": "https://menjacnicanovisad.rs/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "location_id": "transstroy-skhodnenskaya",
+      "provider_id": "transstroy",
+      "country_id": "RU",
+      "city_id": "moscow",
+      "name": "Трансстройбанк — ДО Сходненская",
+      "address": "Москва, ДО Сходненская",
+      "contacts": null,
+      "hours": null,
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB",
+        "EUR",
+        "USD"
+      ],
+      "currencies_out": [
+        "RSD"
+      ],
+      "fees": "Уточнить в банке",
+      "limits": "Уточнить",
+      "identification": "Уточнить",
+      "status": "stale",
+      "source": "https://transstroybank.ru/chastnym-klientam/currency-exchange/moskva/do-skhodnenskaya/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "location_id": "avangard-moscow-unspecified",
+      "provider_id": "avangard",
+      "country_id": "RU",
+      "city_id": "moscow",
+      "name": "Авангард — отделение не указано в исходном агрегаторе",
+      "address": "Москва; конкретное отделение не подтверждено",
+      "contacts": null,
+      "hours": null,
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB",
+        "EUR",
+        "USD"
+      ],
+      "currencies_out": [
+        "RUB"
+      ],
+      "fees": "Уточнить",
+      "limits": "Уточнить",
+      "identification": "Уточнить",
+      "status": "research",
+      "source": "https://zaym.me/bank/avangard/currency/city-moscow",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "location_id": "postanska-online-account",
+      "provider_id": "postanska",
+      "country_id": "RS",
+      "city_id": "*",
+      "name": "Poštanska štedionica — онлайн-счёт",
+      "address": "Онлайн-операция по счёту; не касса",
+      "contacts": null,
+      "hours": null,
+      "funds_in": [
+        "bank_account"
+      ],
+      "funds_out": [
+        "bank_account"
+      ],
+      "currencies_in": [
+        "RUB",
+        "EUR",
+        "USD"
+      ],
+      "currencies_out": [
+        "RSD"
+      ],
+      "fees": "Уточнить в тарифах банка",
+      "limits": "Уточнить",
+      "identification": "Клиентский счёт/идентификация банка",
+      "status": "reference",
+      "source": "https://onlinebanking.posted.co.rs/webapp/Exchange/ExchangeRateLists/GetForDate",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "location_id": "raiffeisen-online-account",
+      "provider_id": "raiffeisen-rs",
+      "country_id": "RS",
+      "city_id": "*",
+      "name": "Raiffeisen — дистанционная конвертация на счёте",
+      "address": "Онлайн-операция по банковскому счёту; не касса",
+      "contacts": null,
+      "hours": null,
+      "funds_in": [
+        "bank_account"
+      ],
+      "funds_out": [
+        "bank_account"
+      ],
+      "currencies_in": [
+        "RUB",
+        "EUR",
+        "USD"
+      ],
+      "currencies_out": [
+        "RSD"
+      ],
+      "fees": "Уточнить в тарифе/приложении",
+      "limits": "Уточнить",
+      "identification": "Клиентский счёт/идентификация банка",
+      "status": "reference",
+      "source": "https://www.raiffeisenbank.rs/sr/common/kursna-lista.html",
+      "checked_at": "2026-12-10"
+    },
+    {
+      "location_id": "unistream-tver-olimp",
+      "provider_id": "unistream",
+      "country_id": "RU",
+      "city_id": "tver",
+      "name": "ЮНИСТРИМ — дополнительный офис в ТЦ Олимп",
+      "address": "170100, Тверь, Тверской проспект, 2, помещение 9108",
+      "contacts": null,
+      "hours": null,
+      "funds_in": [
+        "cash",
+        "bank_card"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "EUR"
+      ],
+      "fees": "Касса показывает комиссию и курс до подтверждения; сумма зависит от расчёта в день операции.",
+      "limits": "Минимум/максимум для этого пункта не подтверждён публично; спросить в кассе.",
+      "identification": "Для отправителя и получателя нужен документ, удостоверяющий личность; касса может запросить дополнительные сведения.",
+      "status": "listed_service_unconfirmed",
+      "source": "https://www.cbr.ru/finorg/foinfo/branches/?id=1315037839558",
+      "checked_at": "2026-12-12",
+      "note": "Подразделение указано в реестре ЦБ с датой открытия 05.05.2026. Наличие именно перевода в Сербию, график работы и контакты до визита уточнить."
+    },
+    {
+      "location_id": "avangard-tver-svobodny-9",
+      "provider_id": "avangard-tver",
+      "country_id": "RU",
+      "city_id": "tver",
+      "name": "Банк Авангард — ДО «Тверской»",
+      "address": "Тверь, Свободный переулок, 9",
+      "contacts": {
+        "phone": [
+          "+7 (4822) 33-15-70",
+          "+7 (4822) 33-16-24"
+        ],
+        "support": "+7 (4822) 33-10-00"
+      },
+      "hours": "Пн–Пт 09:00–19:00; Сб 10:00–15:00; Вс выходной",
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash",
+        "bank_card"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "RUB",
+        "USD",
+        "EUR",
+        "CNY"
+      ],
+      "fees": "Тариф для внесения наличных на карту/счёт не подтверждён; запросить у банка.",
+      "limits": "Лимиты внесения наличных на карту не подтверждены.",
+      "identification": "Документы и допустимый получатель средств уточняются в офисе.",
+      "status": "service_check_required",
+      "source": "https://www.avangard.ru/rus/about/office/tver/",
+      "checked_at": "2026-12-12",
+      "note": "Официальная страница перечисляет офис и контакты. Возможность кассового пополнения конкретной карты, комиссия и дневные лимиты не подтверждены. Международный маршрут в Сербию не заявлен."
+    },
+    {
+      "location_id": "avangard-tver-mozhaisky-60",
+      "provider_id": "avangard-tver",
+      "country_id": "RU",
+      "city_id": "tver",
+      "name": "Авангард-Экспресс №0712 — Тверь-АЭ Можайский",
+      "address": "Тверь, улица Можайского, 60, корп. 1, 2, ТЦ «Можайский»",
+      "contacts": {
+        "phone": [
+          "+7 (4822) 33-10-00, доб. 6183"
+        ],
+        "support": "+7 (4822) 33-10-00"
+      },
+      "hours": "Ежедневно 09:30–21:15; перерыв 15:00–15:40",
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash",
+        "bank_card"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "RUB",
+        "USD",
+        "EUR",
+        "CNY"
+      ],
+      "fees": "Тариф кассового пополнения не подтверждён; запросить у банка.",
+      "limits": "Лимиты кассового пополнения карты не подтверждены.",
+      "identification": "Документы и допустимый получатель средств уточняются в офисе.",
+      "status": "service_check_required",
+      "source": "https://www.avangard.ru/rus/about/office/tver/",
+      "checked_at": "2026-12-12",
+      "note": "Официальный перечень указывает денежные переводы, валютный обмен USD/EUR/CNY и операции пополнения/выдачи с картсчёта; наличное внесение на конкретную карту, комиссия и лимит требуют подтверждения."
+    },
+    {
+      "location_id": "mts-remote",
+      "provider_id": "mts-serbia",
+      "country_id": "RU",
+      "city_id": "*",
+      "name": "Мой МТС / поддерживаемый салон МТС (дистанционный сервис)",
+      "address": "Онлайн из поддерживаемого города; конкретный салон Твери не подтверждён",
+      "contacts": {
+        "support": "Чат приложения Мой МТС"
+      },
+      "hours": null,
+      "funds_in": [
+        "bank_card",
+        "mobile_balance"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "EUR"
+      ],
+      "fees": "Страница МТС заявляет отсутствие комиссии за перевод; сторонние комиссии за пополнение карты/мобильного счёта и курс конвертации проверять до подтверждения.",
+      "limits": "До 400 000 RUB за операцию, 800 000 RUB в сутки, 1 000 000 RUB в месяц по странице МТС; доступность конкретного канала/направления подтверждать в форме перевода.",
+      "identification": "Получателю наличных нужны паспорт и код перевода; отправитель входит в приложение и указывает данные получателя латиницей.",
+      "status": "quote_required",
+      "source": "https://tver.mts.ru/personal/servisy/perevody-za-granicu",
+      "checked_at": "2026-12-12",
+      "note": "МТС указывает приложение/салоны, рублёвое списание и выдачу наличных. Список салонов Твери с этой услугой и возможность именно кассовой оплаты наличными не удалось подтвердить; не считать наличный cash-in доступным без звонка."
+    },
+    {
+      "location_id": "tbank-tver-dynamic-map",
+      "provider_id": "tbank-tver-cash-in",
+      "country_id": "RU",
+      "city_id": "tver",
+      "name": "Т-Банк — динамическая карта банкоматов/партнёров в Твери",
+      "address": "Точный адрес выбирается на текущей карте в приложении Т-Банка; постоянная точка этим каталогом не подтверждена",
+      "contacts": {
+        "support": "Чат приложения Т-Банка"
+      },
+      "hours": "Зависят от выбранного банкомата/партнёра",
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "bank_card",
+        "bank_account"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "RUB"
+      ],
+      "fees": "Собственный банкомат: 0 RUB на дебетовую карту; партнёр: 0 до оставшегося лимита 150000 RUB/расчётный период, далее 2% превышения. Проверить персональный остаток лимита.",
+      "limits": "В собственном банкомате до 1000000 RUB за операцию; SMS/QR без карты до 15000 RUB за операцию и индивидуальный суточный лимит.",
+      "identification": "По карте, T-Банк Pay или QR/SMS; для партнёра возможен запрос паспорта.",
+      "status": "dynamic_point_lookup",
+      "source": "https://www.tbank.ru/bank/help/interfaces/atm/about/terms-of-use/",
+      "checked_at": "2026-12-12",
+      "note": "Источник подтверждает функции и тарифы, но не конкретный адрес и наличие рабочего cash-in терминала в Твери. Нельзя отображать как гарантированно доступную точку без проверки интерактивной карты."
+    }
+  ]
+}
