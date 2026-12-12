@@ -304,5 +304,6 @@
       "record_count": 0,
       "warning": "No Tver-specific quote selector/value verified; do not reuse Moscow rates in Tver."
     }
-  ]
+  ],
+  "conditions_history": []
 }

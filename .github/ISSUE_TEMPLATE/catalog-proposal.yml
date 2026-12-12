@@ -1,0 +1,52 @@
+name: Catalog or quote proposal
+description: Submit a public service or exact quote for review; proposals never become executable routes automatically.
+title: "[Catalog proposal] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include account, card, identity-document, password, or private contact data. The issue is public. Attach a JSON proposal matching `docs/api/v1/catalog-proposal.schema.json` when possible.
+  - type: input
+    id: name
+    attributes:
+      label: Provider or service name
+      placeholder: Organization's public name
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Cash exchange
+        - Bank
+        - International transfer
+        - Cash-in to card/account
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: location
+    attributes:
+      label: Country, city, address and contact published by the organization
+    validations:
+      required: false
+  - type: textarea
+    id: quote
+    attributes:
+      label: Optional exact quote
+      description: Include pair, direction, denomination, operation, fees, limits, quote date, retrieval time and expiry. A screenshot may be attached after removing personal data.
+    validations:
+      required: false
+  - type: textarea
+    id: conditions
+    attributes:
+      label: Evidence and conditions to verify
+    validations:
+      required: true

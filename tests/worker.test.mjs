@@ -24,3 +24,11 @@ test('unlisted chats are ignored',async()=>{
  const old=globalThis.fetch;let called=false;globalThis.fetch=async()=>{called=true;return new Response('{}')};
  try{assert.equal((await bot.fetch(update({id:999,type:'private'}),env)).status,200);assert.equal(called,false)}finally{globalThis.fetch=old}
 });
+test('read-only MACO API proxies only the published static snapshot',async()=>{
+ const old=globalThis.fetch;let requested;
+ globalThis.fetch=async(url)=>{requested=String(url);return new Response('{"schema":"maco-fx.snapshot.v1"}',{headers:{'content-type':'application/json'}})};
+ try{const response=await bot.fetch(new Request('https://worker.example/api/v1/snapshot'),{FX_APP_URL:env.FX_APP_URL});assert.equal(response.status,200);assert.match(requested,/\/MACO-FX\/docs\/rates\.json$/);assert.equal(response.headers.get('Access-Control-Allow-Origin'),'*');assert.equal((await response.json()).schema,'maco-fx.snapshot.v1')}finally{globalThis.fetch=old}
+});
+test('observation submission stays inactive and is not accepted by the Worker',async()=>{
+ const response=await bot.fetch(new Request('https://worker.example/api/v1/observations',{method:'POST'}),env);assert.equal(response.status,405)
+});

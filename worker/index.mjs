@@ -1,4 +1,13 @@
 import {calculate,C,validFilter} from '../docs/engine.mjs';
+const PUBLIC_DATA={
+ '/api/v1/snapshot':'docs/rates.json',
+ '/api/v1/geography':'docs/geography.json',
+ '/api/v1/commercial-quotes':'docs/commercial_quotes.json',
+ '/api/v1/commercial-log':'docs/commercial_update_log.json',
+ '/api/v1/discovery':'docs/discovery.json',
+ '/api/v1/observations/schema':'docs/api/v1/observations.schema.json',
+ '/api/v1/catalog-proposals/schema':'docs/api/v1/catalog-proposal.schema.json',
+};
 const n=x=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(x);
 export function answer(command,d,url,now=Date.now()){
  const [cmd,...a]=command.trim().split(/\s+/);const c=cmd.split('@')[0].toLowerCase();
@@ -14,7 +23,14 @@ export function answer(command,d,url,now=Date.now()){
  return `${n(amount)} ${f} → ${t}\nОриентир ЦБ: ${n(ref)} ${t} (${d.market_date||'дата неизвестна'})\n`+(rows.length?rows.slice(0,3).map((r,i)=>`${i+1}. ${r.name}: ${n(r.z)} ${t}${r.travel?' (поездка/перемещение явно разрешены)':''}\n   ${r.path.map(e=>e.description).join(' / ')}`).join('\n'):'Нет подходящих актуальных справочных маршрутов.')+'\nКурс и наличие уточнить. Неизвестные комиссии не учтены.\n'+link.href;
 }
 export default {async fetch(req,env){
- if(req.method!=='POST'||new URL(req.url).pathname!=='/telegram')return new Response('MACO FX bot',{status:req.method==='GET'?200:405});
+ const pathname=new URL(req.url).pathname;
+ if(req.method==='GET'&&PUBLIC_DATA[pathname]){
+  if(!env.FX_APP_URL)return new Response('Not configured',{status:503});
+  let base;try{base=new URL(env.FX_APP_URL)}catch{return new Response('Invalid application URL',{status:503})}
+  if(base.protocol!=='https:')return new Response('HTTPS required',{status:503});
+  try{const target=new URL(PUBLIC_DATA[pathname],base),response=await fetch(target,{headers:{Accept:'application/json'}});return new Response(response.body,{status:response.status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=60','Access-Control-Allow-Origin':'*'}})}catch{return new Response('Published data unavailable',{status:502})}
+ }
+ if(req.method!=='POST'||pathname!=='/telegram')return new Response('MACO FX bot',{status:req.method==='GET'?200:405});
  if(!env.WEBHOOK_SECRET||req.headers.get('X-Telegram-Bot-Api-Secret-Token')!==env.WEBHOOK_SECRET)return new Response('Forbidden',{status:403});
  if(!env.TELEGRAM_BOT_TOKEN||!env.FX_APP_URL||!env.FX_ALLOWED_CHAT_IDS)return new Response('Not configured',{status:503});
  let u;try{u=await req.json()}catch{return new Response('Bad request',{status:400})}

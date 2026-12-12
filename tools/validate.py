@@ -2,6 +2,7 @@ import json, math, re, sys, datetime as dt
 from pathlib import Path
 from urllib.parse import urlparse
 C={'RUB','EUR','USD','RSD'}
+CC=C|{'CHF','GBP','AUD','CAD','BAM','HUF','SEK','NOK','DKK'}
 def check(d):
     def need(x,msg):
         if not x:raise ValueError(msg)
@@ -23,6 +24,8 @@ def check(d):
         need(p['place'] in ('RU','RS') and p['type'] in ('cash','bank') and p['base'] in C,'location/type/base')
         need(date(p['observed'])<=date(d['as_of']) and p['status'] in ('reference','stale','unavailable'),'date/status')
         for c,v in p['q'].items():need(c in C and c!=p['base'] and len(v)==3 and all(num(i) for i in v) and v[2]<100 and (not v[1] or v[0]<=v[1]),'rate '+p['id'])
+        for c,m in p.get('quote_meta',{}).items():
+            need(c in p['q'] and m.get('status') in ('reference','stale','unavailable') and date(m['observed'])<=date(d['as_of']),'currency pair freshness '+p['id'])
     return True
 def check_geography(g,d):
     def need(x,msg):
@@ -51,20 +54,27 @@ def check_commercial(q,log=None,discovery=None,rates=None):
         need(s.get('source_id')==sid and s.get('extraction_method') and s.get('status') in ('ok','research_only','parse_error','error','stale'),'commercial metadata')
         need(s.get('country_id') in ('RU','RS') and (s.get('city_id') is None or isinstance(s.get('city_id'),str)),'commercial location')
         for r in s.get('records',[]):
-            need(r.get('currency') in C and type(r.get('denomination')) in (int,float) and r['denomination']>0,'commercial denomination')
+            quote_currency=r.get('quote_currency') or s.get('base_currency')
+            need(r.get('currency') in CC and quote_currency in CC and type(r.get('denomination')) in (int,float) and r['denomination']>0,'commercial denomination/pair')
             need(r.get('operation_type') and r.get('direction') and type(r.get('eligible_for_engine')) is bool,'commercial record semantics')
-            need(link(r.get('source_url','')) and r.get('source_url')==s['source_url'] and r.get('fetched_at')==s.get('fetched_at') and bool(r.get('extraction_method')),'quote lineage')
+            need(link(r.get('source_url','')) and r.get('source_url')==s['source_url'] and bool(r.get('fetched_at')) and bool(r.get('extraction_method')),'quote lineage')
             if r['eligible_for_engine']:
-                need(s['status']=='ok' and bool(r.get('rate_date')) and type(r.get('buy')) in (int,float) and type(r.get('sell')) in (int,float) and 0<r['buy']<=r['sell'],'eligible quote date/values')
+                need(s['status']=='ok' and r.get('currency') in C and quote_currency in C and bool(r.get('rate_date')) and type(r.get('buy')) in (int,float) and type(r.get('sell')) in (int,float) and 0<r['buy']<=r['sell'],'eligible quote date/values')
                 day=dt.date.fromisoformat(r['rate_date'][:10]);need(rates is None or day<=dt.date.fromisoformat(rates['as_of']),'future quote')
-                bounds={'RUB':(.1,10),'EUR':(50,300),'USD':(50,300),'RSD':(.01,100)}[r['currency']];need(bounds[0]<=r['buy']<=r['sell']<=bounds[1],'quote anomaly')
+                bounds={'RUB':(.1,10),'EUR':(50,300),'USD':(50,300),'RSD':(.01,100)}[r['currency']];need(bounds[0]<=r['buy']/r['denomination']<=r['sell']/r['denomination']<=bounds[1],'quote anomaly')
+    for event in q.get('history',[]):
+        need(event.get('source_id') in q['sources'] and bool(event.get('fetched_at')) and event.get('status') in ('ok','research_only','error','parse_error','stale','dated','undated','older_data_preserved'),'pair history event')
+        if event.get('pair_id'):
+            need(event.get('currency') in CC and event.get('quote_currency') in CC,'pair history currencies')
     if log is not None:
         need(log.get('schema')=='maco-fx.commercial-log.v1' and isinstance(log.get('sources'),list),'commercial log schema')
         need(all(x.get('status') in ('ok','research_only','error','parse_error','stale') for x in log['sources']),'commercial log status')
     if discovery is not None:
         need(discovery.get('schema')=='maco-fx.discovery.v1' and isinstance(discovery.get('candidates'),list),'discovery schema')
         for item in discovery['candidates']:
-            need(item.get('status')=='registry_candidate' and item.get('rate_available') is False and link(item.get('source','')),'discovery cannot become a quote')
+            need(item.get('status') in ('registry_candidate','verified_service_quote_required') and item.get('rate_available') is False and link(item.get('source','')),'discovery cannot become a quote')
+            if item.get('status')=='verified_service_quote_required':
+                need(item.get('origin')=='official_manual_review' and bool(item.get('evidence')) and bool(item.get('funds_in')) and bool(item.get('funds_out')),'verified service candidate evidence')
     return True
 if __name__=='__main__':
     snapshot=json.loads(Path(sys.argv[1] if len(sys.argv)>1 else 'docs/rates.json').read_text(encoding='utf8'));check(snapshot)

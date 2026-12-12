@@ -20,14 +20,14 @@ def main():
  req=urllib.request.Request(URL,headers={'User-Agent':'MACO-FX-directory-monitor/1.0','Accept':'text/html'})
  try:
   with urllib.request.urlopen(req,timeout=20) as r:html=r.read().decode(r.headers.get_content_charset() or 'utf8','replace')
-  p=Rows();p.feed(html);c=[]
+  p=Rows();p.feed(html);c=[x for x in old.get('candidates',[]) if x.get('origin')=='official_manual_review']
   for row in p.rows:
    text=' | '.join(row)
    if 'Novi Sad' not in text and 'Нови Сад' not in text:continue
    if 'aktivno' not in text.lower() and 'активно' not in text.lower():continue
    if 'neaktivno' in text.lower() or 'неактивно' in text.lower():continue
    if len(row)<2:continue
-   c.append({'name':row[0][:160],'city':'novi-sad','address':' | '.join(row[1:4])[:300],'status':'registry_candidate','rate_available':False,'source':URL,'checked_at':now,'evidence':'NBS public registry listing only; verify current active status and cash/currency service directly.'})
+   c.append({'id':'nbs-'+re.sub(r'[^a-z0-9]+','-',row[0].lower()).strip('-')[:60],'name':row[0][:160],'city':'novi-sad','address':' | '.join(row[1:4])[:300],'status':'registry_candidate','rate_available':False,'source':URL,'checked_at':now,'origin':'nbs_directory','evidence':'NBS public registry listing only; verify current active status and cash/currency service directly.'})
   if not c:raise ValueError('No Novi Sad table rows parsed; preserving last candidate snapshot')
   out={'schema':'maco-fx.discovery.v1','updated_at':now,'source':URL,'status':'ok','candidates':c,'warning':'Registry presence does not confirm currency availability or a current quote.'}
  except Exception as e:

@@ -11,12 +11,23 @@ def update(data, today, max_age_days=2):
         raise ValueError('Refusing to move snapshot date backwards')
     changed = False
     for provider in data['providers']:
-        if provider['status'] != 'reference':
-            continue
-        observed = dt.date.fromisoformat(provider['observed'])
-        if (today - observed).days > max_age_days:
-            provider['status'] = 'stale'
-            changed = True
+        quote_meta = provider.get('quote_meta')
+        if quote_meta:
+            fresh = 0
+            for meta in quote_meta.values():
+                observed = dt.date.fromisoformat(meta.get('observed', provider['observed']))
+                stale = (today - observed).days > max_age_days
+                status = 'stale' if stale else 'reference'
+                if meta.get('status') != status:
+                    meta['status'] = status
+                    changed = True
+                fresh += not stale
+            provider['status'] = 'reference' if fresh else 'stale'
+        elif provider['status'] == 'reference':
+            observed = dt.date.fromisoformat(provider['observed'])
+            if (today - observed).days > max_age_days:
+                provider['status'] = 'stale'
+                changed = True
     if changed:
         data['as_of'] = today.isoformat()
         data['snapshot_id'] = f"fx-{today.isoformat()}-catalog-stale"
