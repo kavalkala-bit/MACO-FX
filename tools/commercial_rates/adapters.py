@@ -162,7 +162,10 @@ def table_records(table, source_id, fetched_at):
     ] + table['caption'] + [c['text'] for row in table['rows'] for c in row])
     rate_date = dated_table_context(date_scope)
     if not rate_date:
-        rate_date = dated_table_context(table.get('nearby_context', ''))
+        nearby = ' '.join(table.get('nearby_context', '').split())
+        rate_date = dated_table_context(nearby)
+        if not rate_date and len(nearby) <= 32 and DATE_RE.fullmatch(nearby):
+            rate_date = date_in(nearby)
     indices = header_indices(table, source_id)
     records = []
     if not indices:
@@ -223,13 +226,19 @@ def parse(html, source_id, fetched_at):
             candidate = re.sub(r'<[^>]+>', ' ', block.group(2))
             if dated_table_context(candidate):
                 adjacent = candidate
+            else:
+                # Some rate pages place only a timestamp immediately above the
+                # table. Accept a date-only block; never accept a prose/news block.
+                compact = ' '.join(candidate.split())
+                if len(compact) <= 32 and DATE_RE.fullmatch(compact):
+                    adjacent = compact
             break
         table['nearby_context'] = adjacent or html[max(previous_end, start - width):start]
         records.extend(table_records(table, source_id, fetched_at))
         previous_end = table.get('end', start)
     # Some public sites publish rate cards instead of HTML <table> elements. Tačka
     # keeps date and currency cards in one bounded rate panel; never scan the whole page.
-    if not parser.tables and source_id == 'tacka':
+    if source_id == 'tacka' and not any(r.get('currency') and r.get('buy') and r.get('sell') for r in records):
         panel = re.search(r'Kurs\s*ažuriran(.*?)(?:Kursevi\s+su\s+informativnog|$)', html, re.I | re.S)
         if panel:
             text = re.sub(r'<[^>]+>', ' ', panel.group(0))

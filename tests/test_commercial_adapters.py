@@ -19,6 +19,14 @@ class CommercialAdapterTests(unittest.TestCase):
         self.assertEqual((rub['buy'], rub['sell'], rub['denomination']), (1.12, 1.47, 1))
         self.assertTrue(rub['eligible_for_engine'])
 
+    def test_tacka_rate_panel_is_parsed_when_page_has_unrelated_html_tables(self):
+        html = '<table><tr><td>Navigation</td></tr></table>' + self.fixture('tacka')
+        result = parse(html, 'tacka', '2026-12-12T10:00:00Z')
+        rub = next(x for x in result['records'] if x['currency']=='RUB')
+        self.assertEqual(rub['rate_date'], '2026-12-12')
+        self.assertEqual((rub['buy'],rub['sell']),(1.12,1.47))
+        self.assertTrue(rub['eligible_for_engine'])
+
     def test_isidora_headers_nominal_and_adjacent_date_are_mapped_correctly(self):
         result = parse(self.fixture('isidora'), 'isidora', '2026-12-12T10:00:00Z')
         rub = next(x for x in result['records'] if x['currency'] == 'RUB')
@@ -44,6 +52,12 @@ class CommercialAdapterTests(unittest.TestCase):
             rub = next(x for x in result['records'] if x['currency'] == 'RUB')
             self.assertIsNone(rub['rate_date'])
             self.assertFalse(rub['eligible_for_engine'])
+
+    def test_date_only_block_is_bound_but_news_prose_date_is_not(self):
+        table = '<table><tr><th>Oznaka</th><th>Kupovni</th><th>Prodajni</th></tr><tr><td>EUR</td><td>117</td><td>118</td></tr></table>'
+        html = '<p>Vesti: objavljeno 10.12.2026. saopštenje</p>' + table + '<p>11.09.2026. 13:38</p>' + table
+        result = parse(html, 'markovic', '2026-12-12T10:00:00Z')
+        self.assertEqual([x['rate_date'] for x in result['records']], [None, '2026-09-11T13:38:00'])
 
     def test_old_absolute_date_is_stale_and_not_promoted(self):
         html = '<p>Ažurirano: 01.12.2026</p><table><tr><th>Oznaka</th><th>Apoen</th><th>Kupovni</th><th>Prodajni</th></tr><tr><td>RUB</td><td>1</td><td>1.10</td><td>1.40</td></tr></table>'
@@ -92,6 +106,19 @@ class CommercialAdapterTests(unittest.TestCase):
             self.assertEqual(log['sources'][0]['status'], 'ok')
             self.assertEqual(log['sources'][2]['status'], 'error')
             self.assertEqual(log['sources'][0]['pairs'][0]['rate_date'], '2026-12-12')
+
+    def test_refresh_migrates_legacy_pair_records_without_pair_id(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'docs').mkdir()
+            first, _ = refresh(dt.datetime(2026, 12, 12, tzinfo=dt.timezone.utc), lambda _: self.fixture('tacka'), root)
+            for rec in first['sources']['tacka']['records']:
+                rec.pop('pair_id', None)
+                rec.pop('quote_currency', None)
+            (root / 'docs/commercial_quotes.json').write_text(json.dumps(first), encoding='utf8')
+            migrated, log = refresh(dt.datetime(2026, 12, 13, tzinfo=dt.timezone.utc), lambda _: self.fixture('tacka'), root)
+            self.assertEqual(log['sources'][0]['status'], 'ok')
+            self.assertTrue(all(x.get('pair_id') for x in migrated['sources']['tacka']['records']))
 
     def test_quotes_keep_pair_dates_and_apply_nominal_per_pair(self):
         rates = json.loads(Path('docs/rates.json').read_text(encoding='utf8'))
