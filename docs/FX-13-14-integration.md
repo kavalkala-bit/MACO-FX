@@ -10,13 +10,15 @@
 
 ## Owner setup (free tier; not activated by this repository)
 
-1. Create a Telegram bot with BotFather and a Cloudflare Worker on the free plan.
-2. Create a KV namespace, copy `worker/wrangler.example.toml` to a local-only `worker/wrangler.toml`, and replace the namespace ID and bot username. Do not commit the local file.
-3. Set `TELEGRAM_BOT_TOKEN`, `WEBHOOK_SECRET`, and `FX_ALLOWED_CHAT_IDS` with `wrangler secret put`; use the owner's private chat ID in the allowlist. Never put secrets into source files, chat messages, or shell history.
-4. Review the Worker, deploy it, and configure Telegram's webhook using the secret token header. Test `/help`, then `/watch add ...`, `/watch list`, `/watch target ID RATE`, `/watch pause ID`, `/watch resume ID`, and `/watch remove ID` in a private chat.
-5. Only after the owner accepts scheduled delivery, uncomment the six-hour cron in the local Wrangler config and deploy again. No paid service or upgrade is needed by this design.
+Run `worker/Connect-TelegramCloudflare.ps1` from an interactive PowerShell session. It checks Cloudflare Wrangler access, obtains the bot username and private chat IDs, creates/reuses KV, writes the ignored `worker/wrangler.local.toml`, deploys the Worker, stores secrets through stdin, verifies all public Worker JSON and MACO Agent endpoints, checks invalid-input and webhook-secret rejection, sets Telegram commands, and registers the webhook. It does not edit tracked `worker/wrangler.toml` or perform GitHub authorization. Keep the bot token out of chat, files, and command history.
 
-The example configuration is inert and has a placeholder KV namespace ID. No Worker is deployed by this change.
+The setup stops with notifications unscheduled. Test `/start`, `/help`, `/status`, `/rate`, `/watch add`, `/watch list`, `/watch target ID RATE`, `/watch pause ID`, `/watch resume ID`, and `/watch remove ID` in the owner's private chat. Only after those checks pass, rerun with `-EnableSchedule` and type the explicit acceptance phrase. Do not register the webhook if the calculated API or smoke checks fail.
+
+## Free-tier guardrails
+
+The Worker caps the allowlist at 20 chats, subscriptions at five per chat, scans at most 21 watch keys per scheduled pass (stops if the cap is exceeded), delivers at most one notification per chat per run, and keeps an event deduplication key for one year. Daily delivery is additionally capped at five per chat. The optional schedule runs four times daily. These are conservative application caps; they cannot inspect remaining account quota, and other Cloudflare Workers/KV use shares the same account limits. Cloudflare currently documents Workers Free at 100,000 requests/day, 10 ms CPU per invocation and five Cron Triggers/account; KV Free documents 100,000 reads, 1,000 writes, 1,000 deletes, 1,000 list operations/day and 1 GB storage. Free-limit excess causes further operations to fail; it is not a paid overage authorization. See the current [Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [KV limits](https://developers.cloudflare.com/kv/platform/limits/) and [KV pricing](https://developers.cloudflare.com/kv/platform/pricing/) pages.
+
+The Telegram API does not provide an idempotency key for `sendMessage`. A process interruption after Telegram accepts a message but before the KV deduplication write can still result in one duplicate on retry. Telegram retries webhook requests that return non-2xx; this Worker returns success after handling a command and uses a secret-token header. `getUpdates` and webhook delivery are mutually exclusive; see the [Telegram Bot API](https://core.telegram.org/bots/api).
 
 ## FX-14 agent contract
 

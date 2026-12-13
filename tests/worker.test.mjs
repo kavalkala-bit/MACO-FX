@@ -51,8 +51,11 @@ test('private Telegram watch subscriptions can be added, listed and removed with
   const e={...env,FX_KV:kv};
   assert.equal((await bot.fetch(update({id:42,type:'private'},'/watch add 25000 RUB RSD RU:tver:cash RS:novi-sad:cash'),e)).status,200);
   let items=JSON.parse(store.get('watches:42'));assert.equal(items.length,1);const id=items[0].id;assert.equal(items[0].carry_cash,false);
+  for(let i=0;i<4;i++)await bot.fetch(update({id:42,type:'private'},'/watch add 25000 RUB RSD RU:tver:cash RS:novi-sad:cash'),e);
+  items=JSON.parse(store.get('watches:42'));assert.equal(items.length,5);
+  await bot.fetch(update({id:42,type:'private'},'/watch add 25000 RUB RSD RU:tver:cash RS:novi-sad:cash'),e);assert.match(sent.at(-1).text,/не более 5 наблюдений/);
   await bot.fetch(update({id:42,type:'private'},'/watch list'),e);assert.match(sent.at(-1).text,new RegExp(id));
-  await bot.fetch(update({id:42,type:'private'},`/watch remove ${id}`),e);assert.equal(JSON.parse(store.get('watches:42')).length,0);
+  await bot.fetch(update({id:42,type:'private'},`/watch remove ${id}`),e);assert.equal(JSON.parse(store.get('watches:42')).length,4);
   await bot.fetch(update({id:42,type:'group'},'/watch list'),e);assert.match(sent.at(-1).text,/только в личном чате/);
  }finally{globalThis.fetch=old}
 });
@@ -62,5 +65,12 @@ test('scheduled notifications use KV event keys to suppress repeated delivery',a
  store.set('watches:42',JSON.stringify([watch]));const kv={async get(k){return store.get(k)||null},async put(k,v){store.set(k,v)},async list(){return{keys:[...store.keys()].filter(k=>k.startsWith('watches:')).map(name=>({name})),list_complete:true}}};
  globalThis.fetch=async(url,options)=>{const s=String(url);if(s.includes('api.telegram.org')){sent.push(JSON.parse(options.body));return Response.json({ok:true})}if(s.endsWith('rates.json'))return Response.json(rates);if(s.endsWith('geography.json'))return Response.json(geography);if(s.endsWith('commercial_quotes.json'))return Response.json({conditions_history:[]});throw Error(s)};
  const run=async()=>{const pending=[];await bot.scheduled({}, {...env,FX_KV:kv},{waitUntil:p=>pending.push(p)});await Promise.all(pending)};
- try{await run();const once=sent.length;assert.ok(once>0);assert.ok([...store.keys()].some(k=>k.startsWith('notification:')));await run();assert.equal(sent.length,once)}finally{globalThis.fetch=original}
+ try{await run();const once=sent.length;assert.ok(once>0);assert.ok([...store.keys()].some(k=>k.startsWith('notification:')));await run();assert.equal(sent.length,once);
+  const day=new Date().toISOString().slice(0,10);store.set(`notification-daily:42:${day}`,'5');store.set('watches:42',JSON.stringify([{...watch,id:'watch-new',notification_state:{route_signature:null,best_rate:null,conditions_signature:null}}]));await run();assert.equal(sent.length,once)
+ }finally{globalThis.fetch=original}
+});
+test('schedule fails closed before KV reads or Telegram sends when chat cap is exceeded',async()=>{
+ const original=globalThis.fetch;let reads=0,sends=0;const kv={async list(options){assert.equal(options.limit,21);return{keys:Array.from({length:21},(_,i)=>({name:`watches:${i}`}))}},async get(){reads++;return null},async put(){throw Error('unexpected KV write')}};
+ globalThis.fetch=async(url)=>{if(String(url).includes('api.telegram.org'))sends++;return Response.json({schema:'maco-fx.snapshot.v1',as_of:'2026-12-13',providers:[],market:{}})};
+ try{const pending=[];await bot.scheduled({}, {...env,FX_KV:kv},{waitUntil:p=>pending.push(p)});await Promise.all(pending);assert.equal(reads,0);assert.equal(sends,0)}finally{globalThis.fetch=original}
 });

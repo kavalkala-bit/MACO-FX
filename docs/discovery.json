@@ -214,6 +214,48 @@
       "limits": "Проверить в форме до подтверждения.",
       "identification": "Проверить текущие требования отправителя и получателя до операции.",
       "evidence": "Официальная страница ЮНИСТРИМ указывает направление Россия → Сербия, отправку онлайн или через офис и выдачу в EUR в партнёрских пунктах. Точная доступность пункта/суммы/курс не проверены."
+    },
+    {
+      "id": "talir-novi-sad-cash-exchange",
+      "name": "Menjačnica Talir — Novi Sad",
+      "city": "novi-sad",
+      "address": "Bulevar oslobođenja 77, 21000 Novi Sad",
+      "status": "verified_service_quote_required",
+      "rate_available": false,
+      "evidence_class": "C",
+      "source": "https://menjacnicatalir.rs/en/exchange-rates",
+      "checked_at": "2026-12-13",
+      "origin": "official_manual_review",
+      "contact": "+381 63 500 634; +381 21 425 501",
+      "funds_in": ["cash"],
+      "funds_out": ["cash"],
+      "currencies_in": ["EUR", "USD", "CHF", "GBP", "AUD", "CAD", "HUF", "BAM"],
+      "currencies_out": ["RSD"],
+      "fees": "The official page says rates are indicative and negotiable; call for a confirmed rate. No fee schedule verified.",
+      "limits": "Not published; confirm directly.",
+      "identification": "Not stated on the reviewed rates page; confirm directly.",
+      "evidence": "Official provider page gives its Novi Sad address and contacts and states it is NBS-authorized. The page labels the office-rate table 15/05/2026 23:01 and asks visitors to call; its later NBS mid-rate date does not refresh the office quote. No current executable rate is recorded or ranked."
+    },
+    {
+      "id": "eldorado-novi-sad-cash-exchange",
+      "name": "Eldorado Exchange — Novi Sad",
+      "city": "novi-sad",
+      "address": "Bulevar oslobođenja 127/5, 21000 Novi Sad",
+      "status": "verified_service_quote_required",
+      "rate_available": false,
+      "evidence_class": "C",
+      "source": "https://www.eldorado-exchange.rs/",
+      "checked_at": "2026-12-13",
+      "origin": "official_manual_review",
+      "contact": "+381 62 800-3000; menjacnica@eldorado-exchange.rs",
+      "funds_in": ["cash"],
+      "funds_out": ["cash"],
+      "currencies_in": ["EUR", "USD", "RSD"],
+      "currencies_out": ["EUR", "USD", "RSD"],
+      "fees": "No separate fee schedule verified; ask the office for the amount-specific final quote.",
+      "limits": "Not published on the accessible page; confirm directly.",
+      "identification": "Not stated on the reviewed public page; confirm directly.",
+      "evidence": "Official provider website advertises cash currency exchange, 23 offices across listed Serbian cities, and gives this Novi Sad address and contact. It says current rate tables and branch map require JavaScript, so the fetched page did not provide a stable quote or verify currency availability at this branch. Research-only; not ranked."
     }
   ],
   "change_history": [
@@ -222,6 +264,18 @@
       "candidate_id": "nbs-univereksport",
       "change": "discovered",
       "address": "6540 | '' UNIVEREKSPORT '' 8 | Београд, Нови Београд"
+    },
+    {
+      "at": "2026-12-13T19:43:19Z",
+      "candidate_id": "talir-novi-sad-cash-exchange",
+      "change": "discovered",
+      "address": "Bulevar oslobođenja 77, 21000 Novi Sad"
+    },
+    {
+      "at": "2026-12-13T19:43:19Z",
+      "candidate_id": "eldorado-novi-sad-cash-exchange",
+      "change": "discovered",
+      "address": "Bulevar oslobođenja 127/5, 21000 Novi Sad"
     }
   ],
   "warning": "Registry presence does not confirm currency availability or a current quote."

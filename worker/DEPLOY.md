@@ -1,23 +1,30 @@
-# FX-05 · Telegram setup (free tier)
+# Telegram + Cloudflare Workers Free deployment
 
-The Worker and Mini App are ready to deploy. No bot token, chat ID, webhook secret, Cloudflare account, or bot username is committed. The Mini App is the existing GitHub Pages app; `/start` and `/fx` give a Telegram Web App button in private chats and a regular link elsewhere. The web app does not use Telegram identity or accept financial operations, so no client-supplied `initData` is trusted.
+Run `Connect-TelegramCloudflare.ps1` in PowerShell from the repository's `worker` directory. It prompts for confirmation that the account uses Workers Free, authorizes Wrangler with Cloudflare if needed, obtains the bot username and private chat IDs, creates Workers KV, writes the Git-ignored `wrangler.local.toml`, deploys the Worker, stores secrets through Wrangler stdin, checks the public JSON/Agent API, and registers the webhook.
 
-## One-time owner setup
-
-1. In Telegram, create/select the bot with `@BotFather` and keep its token private. Copy the bot's public username into `worker/wrangler.toml` as `BOT_USERNAME` (without `@`).
-2. In PowerShell, enter this repository's `worker` directory. Install/use Wrangler through `npx wrangler`; it is free software. If Cloudflare is not already authorized, `npx wrangler login` opens Cloudflare's own sign-in flow. No paid plan is needed; stay on Workers Free. The current published limits are documented at <https://developers.cloudflare.com/workers/platform/limits/>.
-3. Deploy the Worker, then set each secret through Wrangler's interactive prompt. Never put secret values in Git, a command argument, or a chat:
+The script never edits the tracked `wrangler.toml`, never puts secrets in command arguments or shell history, and never contacts GitHub. It does not enable cron by default. Telegram API calls use the entered token only in process memory; failures are reported without printing token-bearing request URLs.
 
 ```powershell
-npx wrangler deploy
-npx wrangler secret put TELEGRAM_BOT_TOKEN
-npx wrangler secret put WEBHOOK_SECRET
-npx wrangler secret put FX_ALLOWED_CHAT_IDS
+Set-Location -LiteralPath '<repo>\worker'
+.\Connect-TelegramCloudflare.ps1
 ```
 
-`WEBHOOK_SECRET` must contain only letters, digits, `_` or `-`. `FX_ALLOWED_CHAT_IDS` is a comma-separated allowlist; start with the owner's private chat ID. Before enabling the webhook, send the bot a message and retrieve that ID from `getUpdates` using a local PowerShell process that reads the token interactively. Do not publish the returned update JSON; it contains chat information. Once a webhook is active, Telegram disables `getUpdates` until the webhook is removed.
+Send `/start` to the bot in a private chat when prompted. The setup lists private chat IDs only; choose at most 20 IDs. In the newly deployed private chat, test `/start`, `/help`, `/status`, `/rate`, `/watch add`, `/watch list`, `/watch target`, `/watch pause`, `/watch resume`, and `/watch remove`. The Worker allows at most five stored watches per chat.
 
-4. Set the Telegram webhook to `https://<your-worker-subdomain>/telegram` with Bot API `setWebhook`, sending `secret_token` equal to the `WEBHOOK_SECRET` value and `allowed_updates=["message"]`. Use a local secure prompt or a password manager; never paste the token into chat, a URL in a browser, or a shell command saved to history. Telegram verifies the secret in `X-Telegram-Bot-Api-Secret-Token` on each delivery.
-5. In a private chat, send `/start`; check the inline “Открыть MACO FX” button launches the HTTPS Mini App. `/status`, `/help`, and `/rate` are available to allowlisted chats. In groups the button is a link; use `/rate` only in a private chat because the amount is visible in chat history.
+Only after the commands and API smoke tests pass, the owner can explicitly enable a six-hour cron:
 
-This project does not configure BotFather or Cloudflare remotely. Those account-bound actions require the owner to authenticate and enter the secrets locally. The Worker fails closed unless the webhook secret, bot token, app URL, and chat allowlist are present.
+```powershell
+.\Connect-TelegramCloudflare.ps1 -EnableSchedule
+```
+
+The script asks for `COMMANDS-PASS` before writing a cron trigger and redeploying. Each scheduled pass handles at most 20 allowlisted private chats, sends at most one notification per chat per pass, and caps delivery at five per chat per UTC day. If more than 20 chat records exist, scheduled delivery stops rather than growing KV usage silently. Event keys expire after one year.
+
+## Free-plan quota guardrails
+
+Cloudflare's current published Workers Free limits are 100,000 Worker requests/day, 10 ms CPU/request, and 5 Cron Triggers per account. Workers KV Free includes 100,000 reads/day, 1,000 writes/day, 1,000 deletes/day, 1,000 list operations/day, and 1 GB stored data. Daily KV limits reset at 00:00 UTC; exceeding a Free limit rejects operations. Confirm the account is actually on Workers Free before running the setup script. The script intentionally caps subscriptions/delivery below the KV write allowance; unrelated Cloudflare usage in the same account still counts against account quotas.
+
+## Telegram details
+
+The setup uses `getMe`, `getWebhookInfo`, `getUpdates`, `setMyCommands`, and `setWebhook` with only `message` updates and `max_connections=5`. `getUpdates` and webhooks are mutually exclusive. If an existing webhook is configured, the script stops unless the owner types `REPLACE`; pending updates are not dropped. The Worker checks the webhook secret header and `FX_ALLOWED_CHAT_IDS`; watch management works only in private chats.
+
+The setup does not buy an account plan, create a paid product, set up another billing resource, or turn on notifications before the optional post-acceptance cron step. Cloudflare and Telegram account authorization remain owner actions; no token is requested in chat.

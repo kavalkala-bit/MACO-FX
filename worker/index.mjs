@@ -12,6 +12,7 @@ const PUBLIC_DATA={
  '/api/v1/observations/schema':'api/v1/observations.schema.json',
  '/api/v1/catalog-proposals/schema':'api/v1/catalog-proposal.schema.json',
 };
+const MAX_WATCH_CHATS=20,MAX_WATCHES_PER_CHAT=5,MAX_NOTICES_PER_CHAT_PER_DAY=5;
 const n=x=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(x);
 export function calculateApi(input,snapshot,geography,now=Date.now()){
  const allowed=new Set(['amount','from_currency','to_currency','start','end','allow_local_movement','allow_intercity_travel','allow_border_crossing','carry_cash','local_cost','intercity_cost','border_cost','include_stale']);
@@ -34,10 +35,15 @@ async function runNotifications(env){
  const [snapshot,geography,commercial]=await Promise.all([read('rates.json'),read('geography.json'),read('commercial_quotes.json')]);
  if(snapshot.schema!=='maco-fx.snapshot.v1'||geography.schema!=='maco-fx.geography.v1')return;
  const allowed=new Set(env.FX_ALLOWED_CHAT_IDS.split(',').map(x=>x.trim()));
- let cursor,entries=[];do{const page=await env.FX_KV.list({prefix:'watches:',cursor});entries.push(...page.keys);cursor=page.list_complete?undefined:page.cursor}while(cursor);
+ const page=await env.FX_KV.list({prefix:'watches:',limit:MAX_WATCH_CHATS+1}),entries=page.keys;
+ if(entries.length>MAX_WATCH_CHATS){console.warn('Watch schedule paused: Free-tier chat cap exceeded');return}
  for(const entry of entries){
   const chatId=entry.name.slice('watches:'.length);if(!allowed.has(chatId))continue;
   let watches;try{watches=JSON.parse(await env.FX_KV.get(entry.name)||'[]')}catch{continue}
+  if(!Array.isArray(watches)||watches.length>MAX_WATCHES_PER_CHAT)continue;
+  const day=new Date().toISOString().slice(0,10),dailyKey=`notification-daily:${chatId}:${day}`;
+  let sentToday=Number(await env.FX_KV.get(dailyKey)||0),sentThisRun=0;
+  if(sentToday>=MAX_NOTICES_PER_CHAT_PER_DAY)continue;
   let changed=false;
   for(const watch of watches){
    try{
@@ -46,14 +52,16 @@ async function runNotifications(env){
     const events=evaluateWatch(watch,snapshot,geography,commercial);
     let deliveryOk=true;
     for(const event of events){
+     if(sentToday+sentThisRun>=MAX_NOTICES_PER_CHAT_PER_DAY||sentThisRun>=1){deliveryOk=false;break}
      const key=`notification:${event.event_key}`;if(await env.FX_KV.get(key))continue;
      const sent=await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chatId,text:formatWatchEvent(watch,event),link_preview_options:{is_disabled:true}})});
-     if(sent.ok)await env.FX_KV.put(key,'sent',{expirationTtl:31536000});else deliveryOk=false;
+     if(sent.ok){await env.FX_KV.put(key,'sent',{expirationTtl:31536000});sentThisRun++}else deliveryOk=false;
     }
     if(deliveryOk||events.length===0)changed=true;else watch.notification_state=priorState;
    }catch{}
   }
   if(changed)await env.FX_KV.put(entry.name,JSON.stringify(watches));
+  if(sentThisRun)await env.FX_KV.put(dailyKey,String(sentToday+sentThisRun),{expirationTtl:172800});
  }
 }
 export function answer(command,d,url,now=Date.now()){
@@ -105,7 +113,7 @@ export default {async fetch(req,env){
     const parsed=parseWatchCommand(m.text,d.geography);if(parsed.error)text=parsed.error;
     else {const key=`watches:${m.chat.id}`,items=JSON.parse(await env.FX_KV.get(key)||'[]');
      if(parsed.action==='list')text=items.length?items.map(x=>`${x.id} · ${x.from_amount} ${x.from_currency} → ${x.to_currency} · ${x.start} → ${x.end}`).join('\n'):'Активных наблюдений нет.';
-     if(parsed.action==='add'){items.push(parsed.observation);await env.FX_KV.put(key,JSON.stringify(items));text=`Наблюдение создано: ${parsed.observation.id}. Уведомления работают после включения расписания владельцем.`}
+     if(parsed.action==='add'){if(env.FX_ALLOWED_CHAT_IDS.split(',').filter(Boolean).length>MAX_WATCH_CHATS)text='Достигнут безопасный лимит бесплатной конфигурации: не более 20 разрешённых чатов.';else if(items.length>=MAX_WATCHES_PER_CHAT)text=`Достигнут лимит: не более ${MAX_WATCHES_PER_CHAT} наблюдений на чат.`;else{items.push(parsed.observation);await env.FX_KV.put(key,JSON.stringify(items));text=`Наблюдение создано: ${parsed.observation.id}. Уведомления работают после включения расписания владельцем.`}}
      if(parsed.action==='remove'){const filtered=items.filter(x=>x.id!==parsed.id);if(filtered.length===items.length)text='Наблюдение с таким ID не найдено.';else{await env.FX_KV.put(key,JSON.stringify(filtered));text='Наблюдение удалено.'}}
      if(['pause','resume','target'].includes(parsed.action)){const watch=items.find(x=>x.id===parsed.id);if(!watch)text='Наблюдение с таким ID не найдено.';else{if(parsed.action==='pause')watch.active=false;if(parsed.action==='resume')watch.active=true;if(parsed.action==='target')watch.target_rate=parsed.target_rate;await env.FX_KV.put(key,JSON.stringify(items));text=parsed.action==='target'?'Целевой курс обновлен.':parsed.action==='pause'?'Наблюдение приостановлено.':'Наблюдение возобновлено.'}}
     }

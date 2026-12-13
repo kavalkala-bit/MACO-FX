@@ -161,6 +161,18 @@ class CommercialAdapterTests(unittest.TestCase):
             self.assertIn('RUB', candidates[key]['currencies_in'])
             self.assertIn('EUR', candidates[key]['currencies_out'])
 
+    def test_new_novi_sad_cash_candidates_are_unpriced_research_only(self):
+        discovery = json.loads(Path('docs/discovery.json').read_text(encoding='utf8'))
+        candidates = {x['id']: x for x in discovery['candidates']}
+        for key in ('talir-novi-sad-cash-exchange', 'eldorado-novi-sad-cash-exchange'):
+            candidate = candidates[key]
+            self.assertFalse(candidate['rate_available'])
+            self.assertEqual(candidate['evidence_class'], 'C')
+            self.assertEqual(candidate['city'], 'novi-sad')
+            self.assertTrue(candidate['source'].startswith('https://'))
+            self.assertTrue(candidate['evidence'])
+        self.assertIn('15/05/2026', candidates['talir-novi-sad-cash-exchange']['evidence'])
+
 
 if __name__ == '__main__':
     unittest.main()
