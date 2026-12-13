@@ -24,11 +24,23 @@ class Tests(unittest.TestCase):
   d=json.loads(Path('docs/rates.json').read_text(encoding='utf-8'));g=json.loads(Path('docs/geography.json').read_text(encoding='utf-8'));bad=copy.deepcopy(g);bad['locations'][0]['country_id']='RU'
   with self.assertRaises(ValueError):check_geography(bad,d)
  def test_catalog_marks_old_rates_without_rewriting_dates(self):
-  d=json.loads(Path('docs/rates.json').read_text(encoding='utf-8'));p=d['providers'][0];observed=p['observed'];d['as_of']='2026-12-12'
+  d={'as_of':'2026-12-12','providers':[{'id':'fixture','status':'reference','observed':'2026-12-10'}]};p=d['providers'][0];observed=p['observed']
   self.assertTrue(refresh_catalog(d,dt.date(2026,12,15)));self.assertEqual(p['status'],'stale');self.assertEqual(p['observed'],observed);self.assertEqual(d['as_of'],'2026-12-15')
  def test_catalog_refresh_is_idempotent_and_never_unstales(self):
-  d=json.loads(Path('docs/rates.json').read_text(encoding='utf-8'));p=d['providers'][0];p['status']='stale';d['as_of']='2026-12-12'
+  d={'as_of':'2026-12-12','providers':[{'id':'fixture','status':'stale','observed':'2026-12-12'}]};p=d['providers'][0]
   self.assertFalse(refresh_catalog(d,dt.date(2026,12,12)));self.assertEqual(p['status'],'stale')
+ def test_quote_meta_stale_is_not_restored_by_freshness_pass(self):
+  d={'as_of':'2026-12-12','providers':[{'id':'fixture','status':'stale','observed':'2026-12-12','quote_meta':{'RUB':{'observed':'2026-12-12','status':'stale'},'EUR':{'observed':'2026-12-12','status':'reference'}}}]}
+  self.assertFalse(refresh_catalog(d,dt.date(2026,12,12)));self.assertEqual(d['providers'][0]['quote_meta']['RUB']['status'],'stale');self.assertEqual(d['providers'][0]['status'],'stale')
+ def test_unavailable_provider_and_quotes_remain_unavailable(self):
+  d={'as_of':'2026-12-12','providers':[{'id':'fixture','status':'unavailable','observed':'2026-12-12','quote_meta':{'RUB':{'observed':'2026-12-12','status':'unavailable'}}}]}
+  self.assertFalse(refresh_catalog(d,dt.date(2026,12,12)));self.assertEqual(d['providers'][0]['status'],'unavailable');self.assertEqual(d['providers'][0]['quote_meta']['RUB']['status'],'unavailable')
+ def test_only_verified_new_quote_can_restore_stale_status(self):
+  from tools.commercial_rates.publish_quotes import apply
+  rates={'as_of':'2026-12-12','providers':[{'id':'tacka','country_id':'RS','city_id':'novi-sad','status':'stale','observed':'2026-12-12','q':{'RUB':[1.12,1.42,0]},'quote_meta':{'RUB':{'observed':'2026-12-12','rate_date':'2026-12-12','status':'stale'}}}]}
+  quote={'pair_id':'fixture-rub','currency':'RUB','quote_currency':'RSD','operation_type':'cash_exchange','denomination':1,'buy':1.12,'sell':1.42,'rate_date':'2026-12-12','fetched_at':'2026-12-12T12:00:00Z','eligible_for_engine':True}
+  commercial={'sources':{'tacka':{'city_id':'novi-sad','base_currency':'RSD','records':[quote]}}}
+  self.assertTrue(apply(rates,commercial,dt.date(2026,12,12)));self.assertEqual(rates['providers'][0]['status'],'reference');self.assertEqual(rates['providers'][0]['quote_meta']['RUB']['status'],'reference')
  def test_catalog_refuses_backwards_date(self):
   d=json.loads(Path('docs/rates.json').read_text(encoding='utf-8'));d['as_of']='2026-12-12'
   with self.assertRaises(ValueError):refresh_catalog(d,dt.date(2026,12,11))

@@ -18,11 +18,19 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install mobile browser checks
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
       - name: Test
         run: |
           python tools/validate.py
           python -m unittest discover -s tests -p 'test_*.py'
           node --test tests/*.test.mjs
+          npx playwright test
       - name: Refresh official reference only
         if: github.event_name != 'push'
         run: |

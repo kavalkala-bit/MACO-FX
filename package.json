@@ -1,0 +1,10 @@
+{
+  "name": "maco-fx-mobile-checks",
+  "private": true,
+  "scripts": {
+    "test:mobile": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0"
+  }
+}

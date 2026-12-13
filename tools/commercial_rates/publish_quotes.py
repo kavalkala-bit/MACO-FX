@@ -36,7 +36,8 @@ def apply(rates, commercial, today):
             if old_date and day < dt.date.fromisoformat(old_date[:10]):
                 continue
             value = [buy, sell, 0]
-            if provider.get('q', {}).get(currency) == value and old_date == day.isoformat():
+            if (provider.get('q', {}).get(currency) == value and old_date == day.isoformat()
+                    and old_meta.get('status') == 'reference' and provider.get('status') == 'reference'):
                 continue
             provider.setdefault('q', {})[currency] = value
             provider['quote_meta'][currency] = {

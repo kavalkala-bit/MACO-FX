@@ -1,6 +1,6 @@
 {
   "schema": "maco-fx.discovery.v1",
-  "updated_at": "2026-12-12T23:33:47Z",
+  "updated_at": "2026-12-13T14:19:13Z",
   "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
   "status": "ok",
   "candidates": [
@@ -145,7 +145,73 @@
       "limits": "Доступность и лимиты зависят от направления и подтверждаются в приложении.",
       "identification": "Проверить требования банка и получателя перед переводом.",
       "evidence": "На официальной странице Сербия включена в перечень доступных направлений. Условия тарифной группы и возможность зачисления на конкретную карту зависят от формы; точного публичного расчёта нет."
+    },
+    {
+      "id": "multitransfer-russia-serbia-calc",
+      "name": "MultiTransfer — Россия → Сербия",
+      "city": "remote",
+      "address": null,
+      "status": "verified_service_quote_required",
+      "rate_available": false,
+      "evidence_class": "C",
+      "source": "https://multitransfer.ru/en/transfer/serbia",
+      "checked_at": "2026-12-13",
+      "origin": "official_manual_review",
+      "funds_in": [
+        "bank_card",
+        "cash"
+      ],
+      "funds_out": [
+        "cash",
+        "bank_card"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [
+        "EUR"
+      ],
+      "fees": "Публичная страница содержит калькулятор RUB→EUR, но фактическую сумму, комиссию и способ выдачи в этой проверке получить не удалось. Не рассчитывать до проверки формы для конкретной суммы.",
+      "limits": "Проверить в калькуляторе/условиях перед отправкой.",
+      "identification": "Проверить условия идентификации до операции.",
+      "evidence": "Официальная страница показывает направление в Сербию и калькулятор RUB/EUR; указаны лицензии платежной системы и контакты поддержки. Значение калькулятора не получено; класс C, рейтинг запрещен."
+    },
+    {
+      "id": "unistream-tver-olimp-office",
+      "name": "ЮНИСТРИМ — офис Тверь, ТЦ Олимп",
+      "city": "tver",
+      "address": "170100, Тверь, Тверской проспект, 2, помещение №9108",
+      "status": "registry_candidate",
+      "rate_available": false,
+      "evidence_class": "C",
+      "source": "https://www.cbr.ru/finorg/foinfo/branches/?id=1315037839558",
+      "checked_at": "2026-12-13",
+      "origin": "official_registry_review",
+      "funds_in": [
+        "cash"
+      ],
+      "funds_out": [
+        "cash"
+      ],
+      "currencies_in": [
+        "RUB"
+      ],
+      "currencies_out": [],
+      "fees": "Не подтверждены. Наличие в реестре не подтверждает проведение переводов или прием наличных для конкретного маршрута.",
+      "limits": "Не подтверждены.",
+      "identification": "Уточнить у оператора.",
+      "evidence": "Реестр Банка России перечисляет дополнительный офис ЮНИСТРИМ в Твери по указанному адресу. Набор операций и валютная выдача не подтверждены."
     }
   ],
-  "warning": "Registry presence does not confirm currency availability or a current quote."
+  "warning": "Registry presence does not confirm currency availability or a current quote.",
+  "change_history": [
+    {
+      "date": "2026-12-13",
+      "change": "FX-12 research: added MultiTransfer public calculator and CBR-listed Unistream Tver office as unpriced C evidence",
+      "candidate_ids": [
+        "multitransfer-russia-serbia-calc",
+        "unistream-tver-olimp-office"
+      ]
+    }
+  ]
 }
