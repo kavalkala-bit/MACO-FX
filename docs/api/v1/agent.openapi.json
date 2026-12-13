@@ -1,0 +1,31 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MACO FX agent interface",
+    "version": "1.0.0",
+    "description": "Read public quote snapshots/history and calculate indicative routes. Proposals are untrusted review submissions. No endpoint can initiate a transfer, exchange, cash withdrawal, or account operation."
+  },
+  "servers": [
+    {"url": "https://kavalkala-bit.github.io/MACO-FX", "description": "Published static data"}
+  ],
+  "paths": {
+    "/rates.json": {"get": {"operationId": "getCurrentSnapshot", "responses": {"200": {"description": "Current provider snapshot with quote dates and status"}}}},
+    "/commercial_quotes.json": {"get": {"operationId": "getCommercialQuoteHistory", "responses": {"200": {"description": "Observed pair quotes and source history; rate date is distinct from fetch time"}}}},
+    "/commercial_update_log.json": {"get": {"operationId": "getSourceRefreshStatus", "responses": {"200": {"description": "Per-source refresh outcomes"}}}},
+    "/discovery.json": {"get": {"operationId": "getUnpricedSourceCandidates", "responses": {"200": {"description": "Unpriced A/B/C source leads; not executable routes"}}}},
+    "/api/v1/calculate": {
+      "servers": [{"url": "https://{workerHost}", "variables": {"workerHost": {"default": "configure-with-owner.workers.dev", "description": "Replace with the owner's deployed Worker hostname"}}}],
+      "post": {
+        "operationId": "calculateIndicativeRoute",
+        "description": "Stateless calculation over published data. Explicit movement permissions default to false. Never performs financial operations.",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "./calculation.schema.json"}}}},
+        "responses": {"200": {"description": "Indicative routes and provenance"}, "400": {"description": "Invalid request"}, "502": {"description": "Published snapshot unavailable"}}
+      }
+    }
+  },
+  "x-proposal-intake": {
+    "mode": "manual-review",
+    "schema": "./catalog-proposal.schema.json",
+    "instructions": "An agent may submit public source URLs, retrieval time, exact source evidence, quote date/denomination/fees/expiry when available, and uncertainty. It must not self-publish, change provider trust, or promote a proposal into a route."
+  }
+}

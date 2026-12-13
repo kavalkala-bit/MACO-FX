@@ -137,6 +137,48 @@
           }
         }
       }
+    },
+    "/MACO-FX/api/v1/agent.openapi.json": {
+      "get": {
+        "operationId": "getAgentInterface",
+        "responses": {
+          "200": {
+            "description": "Machine-readable MACO Agent integration contract",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "openapi",
+                    "paths"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/MACO-FX/api/v1/calculation.schema.json": {
+      "get": {
+        "operationId": "getCalculationSchema",
+        "responses": {
+          "200": {
+            "description": "Stateless calculation request schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "properties"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -146,6 +188,9 @@
       },
       "CatalogProposal": {
         "$ref": "./catalog-proposal.schema.json"
+      },
+      "CalculationRequest": {
+        "$ref": "./calculation.schema.json"
       }
     },
     "x-proposal-intake": {
@@ -155,6 +200,11 @@
     "x-observations": {
       "storage": "Browser-local only; optional JSON export conforms to observations.schema.json.",
       "delivery": "inactive until owner configures and deploys Telegram/Cloudflare integration."
+    },
+    "x-agent-api": {
+      "specification": "./agent.openapi.json",
+      "calculation": "Worker POST /api/v1/calculate; stateless, read-only, never initiates financial operations.",
+      "proposal_intake": "Manual review through the GitHub issue template. No self-publication or financial-operation capability."
     }
   }
 }

@@ -1,0 +1,17 @@
+# Copy to wrangler.toml locally after creating a free Workers KV namespace.
+# Keep wrangler.toml out of Git and replace the placeholder namespace ID.
+name = "maco-fx-worker"
+main = "index.mjs"
+compatibility_date = "2026-12-13"
+
+[vars]
+FX_APP_URL = "https://kavalkala-bit.github.io/MACO-FX/"
+BOT_USERNAME = "replace_with_bot_username"
+
+[[kv_namespaces]]
+binding = "FX_KV"
+id = "replace_with_owner_created_kv_namespace_id"
+
+# Notifications remain off until the owner explicitly copies/enables this block.
+# [triggers]
+# crons = ["17 */6 * * *"]

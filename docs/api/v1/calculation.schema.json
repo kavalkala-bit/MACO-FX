@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kavalkala-bit.github.io/MACO-FX/api/v1/calculation.schema.json",
+  "title": "MACO FX stateless route calculation",
+  "type": "object",
+  "required": ["amount", "from_currency", "to_currency", "start", "end"],
+  "properties": {
+    "amount": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000000000},
+    "from_currency": {"enum": ["RUB", "RSD", "EUR", "USD"]},
+    "to_currency": {"enum": ["RUB", "RSD", "EUR", "USD"]},
+    "start": {"type": "string", "minLength": 1},
+    "end": {"type": "string", "minLength": 1},
+    "allow_local_movement": {"type": "boolean", "default": false},
+    "allow_intercity_travel": {"type": "boolean", "default": false},
+    "allow_border_crossing": {"type": "boolean", "default": false},
+    "carry_cash": {"type": "boolean", "default": false},
+    "local_cost": {"type": "number", "minimum": 0},
+    "intercity_cost": {"type": "number", "minimum": 0},
+    "border_cost": {"type": "number", "minimum": 0},
+    "include_stale": {"type": "boolean", "default": false}
+  },
+  "additionalProperties": false
+}

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import bot from '../worker/index.mjs';
 
 const env={WEBHOOK_SECRET:'test-secret',TELEGRAM_BOT_TOKEN:'test-token',FX_APP_URL:'https://kavalkala-bit.github.io/MACO-FX/',BOT_USERNAME:'maco_fx_bot',FX_ALLOWED_CHAT_IDS:'42,77'};
@@ -32,14 +33,34 @@ test('read-only MACO API proxies only the published static snapshot',async()=>{
 test('every GET data endpoint resolves beneath the GitHub Pages project root',async()=>{
  const old=globalThis.fetch;const requested=[];
  globalThis.fetch=async(url)=>{requested.push(String(url));return new Response('{"schema":"maco-fx.test.v1"}',{headers:{'content-type':'application/json'}})};
- const routes=['openapi','snapshot','geography','commercial-quotes','commercial-log','discovery','observations/schema','catalog-proposals/schema'];
+ const routes=['openapi','agent-openapi','calculation/schema','snapshot','geography','commercial-quotes','commercial-log','discovery','observations/schema','catalog-proposals/schema'];
  try{
   for(const route of routes){const response=await bot.fetch(new Request('https://worker.example/api/v1/'+route),{FX_APP_URL:env.FX_APP_URL});assert.equal(response.status,200,route);assert.equal(response.headers.get('Content-Type'),'application/json; charset=utf-8')}
   assert.deepEqual(requested.map(x=>new URL(x).pathname),[
-   '/MACO-FX/api/v1/openapi.json','/MACO-FX/rates.json','/MACO-FX/geography.json','/MACO-FX/commercial_quotes.json','/MACO-FX/commercial_update_log.json','/MACO-FX/discovery.json','/MACO-FX/api/v1/observations.schema.json','/MACO-FX/api/v1/catalog-proposal.schema.json'
+   '/MACO-FX/api/v1/openapi.json','/MACO-FX/api/v1/agent.openapi.json','/MACO-FX/api/v1/calculation.schema.json','/MACO-FX/rates.json','/MACO-FX/geography.json','/MACO-FX/commercial_quotes.json','/MACO-FX/commercial_update_log.json','/MACO-FX/discovery.json','/MACO-FX/api/v1/observations.schema.json','/MACO-FX/api/v1/catalog-proposal.schema.json'
   ]);
  }finally{globalThis.fetch=old}
 });
 test('observation submission stays inactive and is not accepted by the Worker',async()=>{
  const response=await bot.fetch(new Request('https://worker.example/api/v1/observations',{method:'POST'}),env);assert.equal(response.status,405)
+});
+test('private Telegram watch subscriptions can be added, listed and removed with KV',async()=>{
+ const old=globalThis.fetch,store=new Map(),sent=[];const kv={async get(k){return store.get(k)||null},async put(k,v){store.set(k,v)},async list(){return{keys:[...store.keys()].filter(name=>name.startsWith('watches:')).map(name=>({name})),list_complete:true}}};
+ globalThis.fetch=async(url,options)=>{if(String(url).includes('api.telegram.org')){sent.push(JSON.parse(options.body));return Response.json({ok:true})}if(String(url).endsWith('rates.json'))return Response.json({schema:'maco-fx.snapshot.v1',as_of:'2026-12-13',providers:[],market:{}});if(String(url).endsWith('geography.json'))return Response.json({schema:'maco-fx.geography.v1',countries:[{country_id:'RU'},{country_id:'RS'}],cities:[{city_id:'tver',country_id:'RU'},{city_id:'novi-sad',country_id:'RS'}],locations:[]});throw Error(String(url))};
+ try{
+  const e={...env,FX_KV:kv};
+  assert.equal((await bot.fetch(update({id:42,type:'private'},'/watch add 25000 RUB RSD RU:tver:cash RS:novi-sad:cash'),e)).status,200);
+  let items=JSON.parse(store.get('watches:42'));assert.equal(items.length,1);const id=items[0].id;assert.equal(items[0].carry_cash,false);
+  await bot.fetch(update({id:42,type:'private'},'/watch list'),e);assert.match(sent.at(-1).text,new RegExp(id));
+  await bot.fetch(update({id:42,type:'private'},`/watch remove ${id}`),e);assert.equal(JSON.parse(store.get('watches:42')).length,0);
+  await bot.fetch(update({id:42,type:'group'},'/watch list'),e);assert.match(sent.at(-1).text,/только в личном чате/);
+ }finally{globalThis.fetch=old}
+});
+test('scheduled notifications use KV event keys to suppress repeated delivery',async()=>{
+ const original=globalThis.fetch,store=new Map(),sent=[];const rates=JSON.parse(fs.readFileSync(new URL('../docs/rates.json',import.meta.url),'utf8')),geography=JSON.parse(fs.readFileSync(new URL('../docs/geography.json',import.meta.url),'utf8'));
+ const watch={id:'watch-id',schema:'maco-fx.observation.v1',from_amount:50,from_currency:'EUR',to_currency:'RSD',start:'RS:cash',end:'RS:cash',allow_local_movement:false,allow_intercity_travel:false,allow_border_crossing:false,carry_cash:false,local_cost:0,intercity_cost:0,border_cost:0,target_rate:null,delivery:'inactive',notification_state:{route_signature:null,best_rate:null,conditions_signature:null}};
+ store.set('watches:42',JSON.stringify([watch]));const kv={async get(k){return store.get(k)||null},async put(k,v){store.set(k,v)},async list(){return{keys:[...store.keys()].filter(k=>k.startsWith('watches:')).map(name=>({name})),list_complete:true}}};
+ globalThis.fetch=async(url,options)=>{const s=String(url);if(s.includes('api.telegram.org')){sent.push(JSON.parse(options.body));return Response.json({ok:true})}if(s.endsWith('rates.json'))return Response.json(rates);if(s.endsWith('geography.json'))return Response.json(geography);if(s.endsWith('commercial_quotes.json'))return Response.json({conditions_history:[]});throw Error(s)};
+ const run=async()=>{const pending=[];await bot.scheduled({}, {...env,FX_KV:kv},{waitUntil:p=>pending.push(p)});await Promise.all(pending)};
+ try{await run();const once=sent.length;assert.ok(once>0);assert.ok([...store.keys()].some(k=>k.startsWith('notification:')));await run();assert.equal(sent.length,once)}finally{globalThis.fetch=original}
 });
