@@ -1,6 +1,6 @@
 {
   "schema": "maco-fx.discovery.v1",
-  "updated_at": "2026-12-13T14:19:13Z",
+  "updated_at": "2026-12-13T14:53:33Z",
   "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
   "status": "ok",
   "candidates": [
@@ -177,41 +177,29 @@
       "evidence": "Официальная страница показывает направление в Сербию и калькулятор RUB/EUR; указаны лицензии платежной системы и контакты поддержки. Значение калькулятора не получено; класс C, рейтинг запрещен."
     },
     {
-      "id": "unistream-tver-olimp-office",
-      "name": "ЮНИСТРИМ — офис Тверь, ТЦ Олимп",
-      "city": "tver",
-      "address": "170100, Тверь, Тверской проспект, 2, помещение №9108",
+      "id": "nbs-tina-tim",
+      "name": "Мењачница \" TINA-TIM \"",
+      "city": "novi-sad",
+      "address": "7510 | \" TINA-TIM \" | Нови Сад",
       "status": "registry_candidate",
       "rate_available": false,
-      "evidence_class": "C",
-      "source": "https://www.cbr.ru/finorg/foinfo/branches/?id=1315037839558",
-      "checked_at": "2026-12-13",
-      "origin": "official_registry_review",
-      "funds_in": [
-        "cash"
-      ],
-      "funds_out": [
-        "cash"
-      ],
-      "currencies_in": [
-        "RUB"
-      ],
-      "currencies_out": [],
-      "fees": "Не подтверждены. Наличие в реестре не подтверждает проведение переводов или прием наличных для конкретного маршрута.",
-      "limits": "Не подтверждены.",
-      "identification": "Уточнить у оператора.",
-      "evidence": "Реестр Банка России перечисляет дополнительный офис ЮНИСТРИМ в Твери по указанному адресу. Набор операций и валютная выдача не подтверждены."
+      "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
+      "checked_at": "2026-12-13T14:53:33Z",
+      "origin": "nbs_directory",
+      "evidence": "NBS public registry listing only; verify current active status and cash/currency service directly."
+    },
+    {
+      "id": "nbs-ns-group-nekretnine",
+      "name": "''NS-GROUP NEKRETNINE'' д.о.о.",
+      "city": "novi-sad",
+      "address": "9556 | \"48 SATA\" | Нови Сад",
+      "status": "registry_candidate",
+      "rate_available": false,
+      "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
+      "checked_at": "2026-12-13T14:53:33Z",
+      "origin": "nbs_directory",
+      "evidence": "NBS public registry listing only; verify current active status and cash/currency service directly."
     }
   ],
-  "warning": "Registry presence does not confirm currency availability or a current quote.",
-  "change_history": [
-    {
-      "date": "2026-12-13",
-      "change": "FX-12 research: added MultiTransfer public calculator and CBR-listed Unistream Tver office as unpriced C evidence",
-      "candidate_ids": [
-        "multitransfer-russia-serbia-calc",
-        "unistream-tver-olimp-office"
-      ]
-    }
-  ]
+  "warning": "Registry presence does not confirm currency availability or a current quote."
 }
