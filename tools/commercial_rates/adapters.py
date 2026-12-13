@@ -313,6 +313,7 @@ def refresh(today=None, fetcher=fetch, root=ROOT):
         previous = db['sources'].get(sid, {})
         try:
             parsed = parse(fetcher(url), sid, now)
+            parse_limited = parsed['status'] == 'parse_error'
             active = []
             # Existing FX-09 snapshots predate explicit pair_id. Derive that key
             # from their saved currency/base fields so a refresh can migrate them
@@ -363,16 +364,20 @@ def refresh(today=None, fetcher=fetch, root=ROOT):
                     else:
                         active.append(rec)
                 pair_events.append({'source_id': sid, 'pair_id': rec['pair_id'], 'currency': rec['currency'], 'quote_currency': rec.get('quote_currency'), 'rate_date': rec.get('rate_date'), 'fetched_at': now, 'status': pair_state, 'denomination': rec['denomination'], 'buy': rec.get('buy'), 'sell': rec.get('sell'), 'official_reference': rec.get('official_reference'), 'warning': rec.get('warning')})
-            if parsed['status'] == 'parse_error':
-                raise ValueError(parsed['warning'])
+            if parse_limited:
+                # The request succeeded, but the page no longer matches a known
+                # quote layout. Preserve the last snapshot and report research
+                # only; a parser mismatch is not a transport failure or quote.
+                parsed['status'] = 'research_only'
+                parsed['warning'] = f"No supported quote parsed; previous valid pairs retained. {parsed.get('warning') or ''}".strip()
             if previous.get('records'):
                 new_pairs = {r.get('pair_id') for r in parsed['records']}
                 # A temporary parser omission must not erase an older currency pair.
                 active.extend(r for r in previous_records if r['pair_id'] not in new_pairs)
             parsed['records'] = active
             parsed['pairs'] = {r['pair_id']: {'rate_date': r.get('rate_date'), 'fetched_at': r.get('fetched_at', now), 'status': r.get('status', 'research_only'), 'eligible_for_engine': r.get('eligible_for_engine', False), 'denomination': r.get('denomination')} for r in active}
-            parsed['status'] = 'ok' if any(r.get('eligible_for_engine') for r in active) else 'research_only'
-            if parsed['status'] != 'ok':
+            parsed['status'] = 'research_only' if parse_limited else ('ok' if any(r.get('eligible_for_engine') for r in active) else 'research_only')
+            if parsed['status'] != 'ok' and not parse_limited:
                 parsed['warning'] = 'No dated, current pair is eligible for ranking; prior valid pairs retained where available'
             db['sources'][sid] = parsed
             history.extend(pair_events)

@@ -102,6 +102,17 @@ class CommercialAdapterTests(unittest.TestCase):
             self.assertEqual(later['sources']['tacka'], saved)
             self.assertEqual(log['sources'][0]['status'], 'error')
 
+    def test_successful_fetch_with_unknown_layout_preserves_snapshot_as_research_only(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'docs').mkdir()
+            first, _ = refresh(dt.datetime(2026, 12, 12, tzinfo=dt.timezone.utc), lambda _: self.fixture('tacka'), root)
+            saved = first['sources']['europlus']
+            later, log = refresh(dt.datetime(2026, 12, 13, tzinfo=dt.timezone.utc), lambda _: '<html><body>new layout</body></html>', root)
+            self.assertEqual(later['sources']['europlus']['records'], saved['records'])
+            self.assertEqual(later['sources']['europlus']['status'], 'research_only')
+            self.assertIn('No supported quote parsed', log['sources'][1]['warning'])
+
     def test_one_source_failure_does_not_stop_other_adapters(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
