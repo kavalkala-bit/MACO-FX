@@ -30,6 +30,7 @@ jobs:
           python tools/validate.py
           python -m unittest discover -s tests -p 'test_*.py'
           node --test tests/*.test.mjs
+          pwsh -NoProfile -File tests/telegram-cloudflare-setup.test.ps1
           npx playwright test
       - name: Refresh official reference only
         if: github.event_name != 'push'
@@ -42,6 +43,7 @@ jobs:
           python tools/validate.py
           python -m unittest discover -s tests -p 'test_*.py'
           node --test tests/*.test.mjs
+          pwsh -NoProfile -File tests/telegram-cloudflare-setup.test.ps1
           if ! git diff --quiet -- docs/rates.json docs/commercial_quotes.json docs/commercial_update_log.json docs/discovery.json; then
             git config user.name 'maco-fx-bot'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

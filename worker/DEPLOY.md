@@ -1,8 +1,10 @@
 # Telegram + Cloudflare Workers Free deployment
 
-Run `Connect-TelegramCloudflare.ps1` in PowerShell from the repository's `worker` directory. It prompts for confirmation that the account uses Workers Free, authorizes Wrangler with Cloudflare if needed, obtains the bot username and private chat IDs, creates Workers KV, writes the Git-ignored `wrangler.local.toml`, deploys the Worker, stores secrets through Wrangler stdin, checks the public JSON/Agent API, and registers the webhook.
+Run `Connect-TelegramCloudflare.ps1` in PowerShell from the repository's `worker` directory. The script pins Wrangler to `4.173.1`. It prompts for confirmation that the account uses Workers Free, authorizes Wrangler with Cloudflare if needed, obtains the bot username and private chat IDs, creates Workers KV, writes the Git-ignored `wrangler.local.toml`, deploys the Worker, stores only missing secrets through Wrangler stdin, checks the public JSON/Agent API, and registers/verifies the webhook.
 
-The script never edits the tracked `wrangler.toml`, never puts secrets in command arguments or shell history, and never contacts GitHub. It does not enable cron by default. Telegram API calls use the entered token only in process memory; failures are reported without printing token-bearing request URLs.
+The script never edits tracked `wrangler.toml`, never puts secrets in command arguments or shell history, and never contacts GitHub. The bot token remains in memory through `setMyCommands`, `setWebhook`, and the final `getWebhookInfo`; `finally` clears token and secret variables. An encrypted, current-Windows-user DPAPI copy of the webhook secret is saved in `wrangler.local.toml.webhook-secret.dpapi` for safe retries; both local files are Git-ignored. Existing webhook and Worker secret values are not deleted or rotated automatically. If deployment stops partway, rerun setup: it reuses the namespace, skips secrets already present, and resumes API/webhook checks. If the protected webhook-secret copy is missing, setup stops rather than silently rotating the Cloudflare secret.
+
+It does not enable cron by default. `-EnableSchedule` is a separate path: it does not request a bot token, call Telegram, list or modify secrets, or create KV. It persists the cron config only after `COMMANDS-PASS`, then deploys. If a prior schedule deploy failed, another `-EnableSchedule` reconciles the existing cron config without asking again.
 
 ```powershell
 Set-Location -LiteralPath '<repo>\worker'
@@ -17,7 +19,13 @@ Only after the commands and API smoke tests pass, the owner can explicitly enabl
 .\Connect-TelegramCloudflare.ps1 -EnableSchedule
 ```
 
-The script asks for `COMMANDS-PASS` before writing a cron trigger and redeploying. Each scheduled pass handles at most 20 allowlisted private chats, sends at most one notification per chat per pass, and caps delivery at five per chat per UTC day. If more than 20 chat records exist, scheduled delivery stops rather than growing KV usage silently. Event keys expire after one year.
+The script asks for `COMMANDS-PASS` before writing a cron trigger and deploying. Each scheduled pass handles at most 20 allowlisted private chats, sends at most one notification per chat per pass, and caps delivery at five per chat per UTC day. If more than 20 chat records exist, scheduled delivery stops rather than growing KV usage silently. Event keys expire after one year.
+
+The setup-flow mocks run in the full test workflow. To run them locally without credentials or deployment:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tests\telegram-cloudflare-setup.test.ps1
+```
 
 ## Free-plan quota guardrails
 
