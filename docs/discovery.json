@@ -1,6 +1,6 @@
 {
   "schema": "maco-fx.discovery.v1",
-  "updated_at": "2026-12-13T17:34:15Z",
+  "updated_at": "2026-12-13T22:56:20Z",
   "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
   "status": "ok",
   "candidates": [
@@ -97,7 +97,7 @@
       "status": "registry_candidate",
       "rate_available": false,
       "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
-      "checked_at": "2026-12-13T17:34:15Z",
+      "checked_at": "2026-12-13T22:56:20Z",
       "origin": "nbs_directory",
       "evidence": "NBS public registry listing only; confirm the current branch and cash/currency service directly.",
       "evidence_class": "C"
@@ -110,7 +110,7 @@
       "status": "registry_candidate",
       "rate_available": false,
       "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
-      "checked_at": "2026-12-13T17:34:15Z",
+      "checked_at": "2026-12-13T22:56:20Z",
       "origin": "nbs_directory",
       "evidence": "NBS public registry listing only; confirm the current branch and cash/currency service directly.",
       "evidence_class": "C"
@@ -124,7 +124,7 @@
       "rate_available": false,
       "evidence_class": "C",
       "source": "https://webappcenter.nbs.rs/WebApp/CurrencyExchange/ExchangeOffice",
-      "checked_at": "2026-12-13T17:34:15Z",
+      "checked_at": "2026-12-13T22:56:20Z",
       "origin": "nbs_directory",
       "evidence": "NBS public registry listing only; confirm the current branch and cash/currency service directly."
     },
